@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><linearGradient id="sunrise" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset="1" stop-color="#e01400"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#sunrise)"/>
+<g fill="#fff">
+<path d="M116 108 128 52 140 108Z"/>
+<path d="M94 115 70 72 111 111Z"/>
+<path d="M79 127 49 98 72 137Z"/>
+<path d="M67 150 27 126 62 157Z"/>
+<path d="M162 115 186 72 145 111Z"/>
+<path d="M177 127 207 98 184 137Z"/>
+<path d="M189 150 229 126 194 157Z"/>
+<path d="M69 177 C80 145 103 130 128 130 C153 130 176 145 187 177 C168 172 148 169 128 169 C108 169 88 172 69 177Z"/>
+<path d="M10 218 C51 187 91 181 128 181 C165 181 205 187 246 218 C207 199 168 194 128 194 C88 194 49 199 10 218Z"/>
+</g></svg>
