@@ -1,16 +1,14 @@
-## Hi there 👋
+# ILAYS NEWS — Static Frontend
 
-<!--
-**ilaysnews/IlaysNews** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+This is the first visual frontend phase for ILAYS NEWS.
 
-Here are some ideas to get you started:
+## Files
+- `index.html` — homepage structure and sample editorial content
+- `style.css` — responsive visual design and dark mode styles
+- `script.js` — menu, ticker, theme, search modal, and newsletter demo interactions
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Run locally
+Open `index.html` in a modern browser. Internet access is required for Google Fonts and the remote Unsplash demo photos.
+
+## Important
+This is a static frontend prototype. Search, newsletter signup, publishing, accounts, and live news feeds are not connected to a backend yet. Replace demo headlines and photography with verified editorial content before launch.

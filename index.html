@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ILAYS NEWS — Wararka Somaliland, Soomaaliya, Afrika iyo dunida.">
+  <meta name="theme-color" content="#101b2b">
+  <title>ILAYS NEWS — Wararka maanta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="container topline-inner">
+      <div class="top-date"><span class="live-dot"></span><span id="todayDate">Wararka maanta</span></div>
+      <div class="top-links">
+        <a href="#about">Nagu saabsan</a><a href="#contact">Xiriir</a>
+        <button class="text-button" id="languageToggle" aria-label="Change language">English</button>
+        <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-icon">☾</span></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#" aria-label="ILAYS NEWS home">
+        <span class="brand-mark">I</span>
+        <span class="brand-word">ILAYS<span>NEWS</span><small>WARAR • FALANQAYN • XOG</small></span>
+      </a>
+      <div class="masthead-ad">GOOBTA XAYEYSIINTA <span>Ku xayaysii ILAYS NEWS</span></div>
+      <div class="header-actions">
+        <button class="icon-button search-open" id="searchOpen" aria-label="Open search">⌕</button>
+        <a class="subscribe-link" href="#newsletter">Subscribe <span>↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#">Bogga hore</a><a href="#somaliland">Somaliland</a><a href="#somalia">Soomaaliya</a>
+        <a href="#africa">Afrika</a><a href="#world">Dunida</a><a href="#politics">Siyaasadda</a>
+        <a href="#business">Ganacsiga</a><a href="#technology">Tiknoolajiyada</a><a href="#sports">Ciyaaraha</a>
+        <a href="#opinion">Aragti</a>
+      </div>
+      <span class="nav-date">ILAYS NEWS <b>24/7</b></span>
+    </div>
+  </nav>
+
+  <main>
+    <section class="breaking">
+      <div class="container breaking-inner">
+        <span class="breaking-label"><i></i> WAR DEGDEG AH</span>
+        <div class="ticker-window"><div class="ticker-track" id="tickerTrack">
+          <span>Ku soo dhowaada ILAYS NEWS — madal warar oo lagu kalsoon yahay.</span>
+          <span>Wararka Somaliland, Soomaaliya, Afrika iyo caalamka.</span>
+          <span>La soco xogta ugu dambaysa iyo falanqaynta dhacdooyinka.</span>
+        </div></div>
+        <button class="ticker-control" id="tickerPause" aria-label="Pause ticker">Ⅱ</button>
+      </div>
+    </section>
+
+    <section class="container lead-section">
+      <div class="section-kicker"><span>MUUQAALKA MAANTA</span><i></i><span class="muted">WARARKA UGU MUHIIMSAN</span></div>
+      <div class="lead-grid">
+        <article class="lead-story">
+          <div class="lead-image image-overlay">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=85" alt="Muuqaal guud oo magaalo ah" onerror="this.src='https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=85'">
+            <span class="image-tag">SOMALILAND</span>
+          </div>
+          <div class="lead-copy">
+            <div class="meta"><span class="category">WARARKA UGU WAAWEYN</span><span>•</span><time>12 daqiiqo ka hor</time></div>
+            <h1>Wararka waaweyn ee maanta: xogta, dhacdooyinka iyo waxa ay ka dhigan yihiin</h1>
+            <p>Halkan waxaa ka bilaabanaya sheekada ugu muhiimsan ee maalinta. Ku beddel cinwaankan warbixin dhab ah, kuna dar faahfaahin kooban oo akhristaha siinaysa sawir guud.</p>
+            <a class="read-link" href="#latest">Akhri warbixinta <span>→</span></a>
+          </div>
+        </article>
+        <div class="side-stories">
+          <article class="side-story">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=80" alt="Dad kulan ku jira">
+            <div><div class="meta"><span class="category">GANACSIGA</span><time>35 daqiiqo ka hor</time></div><h2>Ganacsiga iyo dhaqaalaha: qodobada maanta mudan in la ogaado</h2><a href="#business" class="small-arrow">Akhri <span>→</span></a></div>
+          </article>
+          <article class="side-story">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" alt="Dhulka iyo cirka">
+            <div><div class="meta"><span class="category">DUNIDA</span><time>1 saac ka hor</time></div><h2>Isbeddellada caalamka iyo saamaynta ay ku leeyihiin gobolka</h2><a href="#world" class="small-arrow">Akhri <span>→</span></a></div>
+          </article>
+          <article class="side-story">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80" alt="Tiknoolajiyad">
+            <div><div class="meta"><span class="category">TIKNOOLOJIYAD</span><time>2 saac ka hor</time></div><h2>Hal-abuurka cusub ee tiknoolajiyada iyo mustaqbalka shaqada</h2><a href="#technology" class="small-arrow">Akhri <span>→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container latest-section" id="latest">
+      <div class="section-heading"><div><span class="eyebrow">HA LA SEEGIN</span><h2>Wararkii ugu dambeeyay</h2></div><a href="#latest" class="all-link">Dhammaan wararka <span>→</span></a></div>
+      <div class="latest-grid">
+        <article class="news-card"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" alt="Xafiis iyo shaqo"><div class="card-body"><div class="meta"><span class="category">SIYAASADDA</span><time>20 daqiiqo ka hor</time></div><h3>Warbixin cusub oo ku saabsan arrimaha siyaasadda gobolka</h3><p>Faahfaahin kooban oo sharxaysa dhacdada iyo saamaynteeda.</p><a href="#politics" class="read-more">Sii akhri →</a></div></article>
+        <article class="news-card"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=700&q=80" alt="Dhaqaale"><div class="card-body"><div class="meta"><span class="category">GANACSIGA</span><time>45 daqiiqo ka hor</time></div><h3>Falanqayn: dhaqaalaha iyo fursadaha ganacsi ee soo kordhaya</h3><p>Qodobada muhiimka ah ee ay tahay in ganacsatadu la socdaan.</p><a href="#business" class="read-more">Sii akhri →</a></div></article>
+        <article class="news-card"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=80" alt="Ciyaaraha" onerror="this.src='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=80'"><div class="card-body"><div class="meta"><span class="category">CIYAARAHA</span><time>1 saac ka hor</time></div><h3>Wararkii ugu dambeeyay ee ciyaaraha gudaha iyo caalamka</h3><p>Natiijooyinka, falanqaynta iyo wararka kooxaha.</p><a href="#sports" class="read-more">Sii akhri →</a></div></article>
+      </div>
+    </section>
+
+    <section class="dark-band" id="somaliland">
+      <div class="container region-layout">
+        <div class="region-intro"><span class="eyebrow light">GOBOLKA</span><h2>Somaliland</h2><p>Wararka, horumarka iyo dhacdooyinka saamaynta ku leh bulshada.</p><a href="#somaliland" class="light-link">Wararka Somaliland <span>→</span></a></div>
+        <div class="region-feature"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Muuqaal magaalo habeenkii"><div><span class="category">HARGEYSA</span><h3>Warbixinno iyo dhacdooyin ka imanaya magaalooyinka Somaliland</h3><span class="light-meta">Warbixin tusaale ah • 3 saac ka hor</span></div></div>
+        <div class="region-list"><a href="#somaliland"><span>01</span><b>Siyaasadda iyo maamulka</b><i>↗</i></a><a href="#somaliland"><span>02</span><b>Bulshada iyo adeegyada</b><i>↗</i></a><a href="#somaliland"><span>03</span><b>Ganacsiga iyo maalgashiga</b><i>↗</i></a><a href="#somaliland"><span>04</span><b>Wararka gobollada</b><i>↗</i></a></div>
+      </div>
+    </section>
+
+    <section class="container category-sections" id="somalia">
+      <div class="section-heading"><div><span class="eyebrow">WARARKA GUDUHA</span><h2>Soomaaliya & Afrika</h2></div><a href="#africa" class="all-link">Arag dhammaan <span>→</span></a></div>
+      <div class="two-column">
+        <article class="wide-card"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85" alt="Muuqaal Afrika"><div class="wide-copy"><span class="category">AFRIKA</span><h3>Wararka gobolka: siyaasadda, dhaqaalaha iyo arrimaha bulshada</h3><p>La soco dhacdooyinka muhiimka ah ee ka socda Geeska Afrika iyo guud ahaan qaaradda.</p><a href="#africa" class="read-more">Sii akhri →</a></div></article>
+        <div class="brief-list"><article><span class="brief-number">01</span><div><span class="category">SOOMAALIYA</span><h3>Wararka iyo horumarka ka socda dalka</h3><time>Maanta</time></div></article><article><span class="brief-number">02</span><div><span class="category">BARIGA AFRIKA</span><h3>Iskaashiga iyo arrimaha gobolka</h3><time>Maanta</time></div></article><article><span class="brief-number">03</span><div><span class="category">DUNIDA</span><h3>Dhacdooyinka caalamiga ah ee saamaynta leh</h3><time>Maanta</time></div></article></div>
+      </div>
+    </section>
+
+    <section class="container topic-strip" id="technology">
+      <div class="topic-heading"><span class="eyebrow">QAYBAHA</span><h2>Akhriso qaybaha aad xiisaynayso</h2></div>
+      <div class="topic-grid">
+        <a href="#politics"><span class="topic-icon">◈</span><b>Siyaasadda</b><small>Warar & falanqayn</small><i>↗</i></a>
+        <a href="#business"><span class="topic-icon">↗</span><b>Ganacsiga</b><small>Dhaqaale & suuqyo</small><i>↗</i></a>
+        <a href="#technology"><span class="topic-icon">⌘</span><b>Teknoolajiyada</b><small>Hal-abuur & digital</small><i>↗</i></a>
+        <a href="#sports"><span class="topic-icon">◎</span><b>Ciyaaraha</b><small>Natiijooyin & warar</small><i>↗</i></a>
+      </div>
+    </section>
+
+    <section class="container opinion-section" id="opinion">
+      <div class="section-heading"><div><span class="eyebrow">FIKRADO IYO FALANQAYN</span><h2>Aragti</h2></div><a href="#opinion" class="all-link">Dhammaan aragtiyaha <span>→</span></a></div>
+      <div class="opinion-grid"><article><div class="quote-mark">“</div><span class="category">FALANQAYN</span><h3>Maxaa muhiim u ah in wararka lagu saleeyo xaqiiqooyin la hubiyey?</h3><p>Aragti tifaftireed oo ku saabsan doorka xogta, dhexdhexaadnimada iyo kalsoonida warbaahinta.</p><div class="author"><span class="author-avatar">IN</span><span><b>Tifaftirka ILAYS</b><small>Aragti • 5 daqiiqo akhris</small></span></div></article><div class="opinion-image"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=85" alt="Wargeys iyo warbaahin"></div></div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="container newsletter-inner"><div><span class="eyebrow light">WARARKA TOOSKA AH</span><h2>War muhiim ah yuusan kaa dhaafin.</h2><p>Iska diiwaangeli si aad u hesho wararka iyo warbixinnada ugu muhiimsan.</p></div><form id="newsletterForm"><label for="emailInput">Cinwaanka iimaylkaaga</label><div class="email-row"><input id="emailInput" type="email" placeholder="name@example.com" required><button type="submit">Isdiiwaangeli <span>→</span></button></div><small id="formMessage">Waxaan kuu soo diri doonnaa oo keliya warar muhiim ah.</small></form></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="#"><span class="brand-mark">I</span><span class="brand-word">ILAYS<span>NEWS</span><small>WARAR • FALANQAYN • XOG</small></span></a><p>Warbaahin casri ah oo diiradda saarta wararka Somaliland, Soomaaliya, Afrika iyo dunida.</p></div>
+      <div><h4>Qaybaha</h4><a href="#somaliland">Somaliland</a><a href="#somalia">Soomaaliya</a><a href="#africa">Afrika</a><a href="#world">Dunida</a></div>
+      <div><h4>Warbaahinta</h4><a href="#politics">Siyaasadda</a><a href="#business">Ganacsiga</a><a href="#technology">Tiknoolajiyada</a><a href="#sports">Ciyaaraha</a></div>
+      <div id="contact"><h4>La xiriir</h4><a href="mailto:info@ilaysnews.com">info@ilaysnews.com</a><a href="#contact">Nagu saabsan</a><a href="#contact">Xayeysiis</a><a href="#contact">Siyaasadda asturnaanta</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> ILAYS NEWS. Xuquuqda way dhowran tahay.</span><span>Warar lagu kalsoon yahay. Aragtiyo kala duwan.</span></div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" aria-hidden="true"><div class="search-panel"><button class="search-close" id="searchClose" aria-label="Close search">×</button><span class="eyebrow">RAADI WAR</span><h2>Maxaad doonaysaa inaad hesho?</h2><form id="searchForm"><input id="searchInput" type="search" placeholder="Raadi wararka, mawduucyada..." autofocus><button type="submit">Raadi →</button></form><p>Isku day: Somaliland, ganacsi, ciyaaro...</p></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
