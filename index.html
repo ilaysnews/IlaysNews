@@ -17,22 +17,40 @@
   <div class="topline">
     <div class="container topline-inner">
       <div class="top-date"><span class="live-dot"></span><span id="todayDate">Wararka maanta</span></div>
-      <div class="top-links"><a href="#about">Nagu saabsan</a><a href="#contact">Xiriir</a><button class="text-button" id="languageToggle" aria-label="Change language">English</button></div>
+      <div class="top-links">
+        <a href="#about">Nagu saabsan</a><a href="#contact">Xiriir</a>
+        <button class="text-button" id="languageToggle" aria-label="Change language">English</button>
+        <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg></span></button>
+      </div>
     </div>
   </div>
+
   <header class="masthead">
     <div class="container masthead-inner">
-      <a class="brand" href="#" aria-label="ILAYS NEWS home"><img class="brand-full-logo" src="logo-header.svg" alt="ILAYS NEWS"></a>
+      <a class="brand" href="#" aria-label="ILAYS NEWS home">
+        <img class="brand-mark" src="logo-icon.svg" alt="ILAYS NEWS">
+        <span class="brand-word">ILAYS<span>NEWS</span><small>WARAR • FALANQAYN • XOG</small></span>
+      </a>
+      <div class="masthead-ad">GOOBTA XAYEYSIINTA <span>Ku xayaysii ILAYS NEWS</span></div>
       <div class="header-actions">
-        <button class="icon-button theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg></span></button>
         <button class="icon-button search-open" id="searchOpen" aria-label="Open search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg></button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <a class="subscribe-link" href="#newsletter">Subscribe <span>↗</span></a>
       </div>
     </div>
   </header>
-  <nav class="main-nav" aria-label="Main navigation"><div class="container nav-inner"><div class="nav-links" id="navLinks">
-    <a class="active" href="#">Bogga hore</a><a href="#somaliland">Somaliland</a><a href="#somalia">Soomaaliya</a><a href="#africa">Afrika</a><a href="#world">Dunida</a><a href="#politics">Siyaasadda</a><a href="#business">Ganacsiga</a><a href="#technology">Tiknoolajiyada</a><a href="#sports">Ciyaaraha</a><a href="#opinion">Aragti</a><a class="menu-subscribe" href="#newsletter">Subscribe ↗</a>
-  </div></div></nav>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#">Bogga hore</a><a href="#somaliland">Somaliland</a><a href="#somalia">Soomaaliya</a>
+        <a href="#africa">Afrika</a><a href="#world">Dunida</a><a href="#politics">Siyaasadda</a>
+        <a href="#business">Ganacsiga</a><a href="#technology">Tiknoolajiyada</a><a href="#sports">Ciyaaraha</a>
+        <a href="#opinion">Aragti</a>
+      </div>
+      <span class="nav-date">ILAYS NEWS <b>24/7</b></span>
+    </div>
+  </nav>
 
   <main>
     <section class="breaking">
@@ -126,7 +144,7 @@
 
   <footer class="footer" id="about">
     <div class="container footer-main">
-      <div class="footer-brand"><a class="brand brand-light" href="#"><img class="brand-full-logo" src="logo-header.svg" alt="ILAYS NEWS"></a><p>Warbaahin casri ah oo diiradda saarta wararka Somaliland, Soomaaliya, Afrika iyo dunida.</p></div>
+      <div class="footer-brand"><a class="brand brand-light" href="#"><img class="brand-mark" src="logo-icon.svg" alt="ILAYS NEWS"><span class="brand-word">ILAYS<span>NEWS</span><small>WARAR • FALANQAYN • XOG</small></span></a><p>Warbaahin casri ah oo diiradda saarta wararka Somaliland, Soomaaliya, Afrika iyo dunida.</p></div>
       <div><h4>Qaybaha</h4><a href="#somaliland">Somaliland</a><a href="#somalia">Soomaaliya</a><a href="#africa">Afrika</a><a href="#world">Dunida</a></div>
       <div><h4>Warbaahinta</h4><a href="#politics">Siyaasadda</a><a href="#business">Ganacsiga</a><a href="#technology">Tiknoolajiyada</a><a href="#sports">Ciyaaraha</a></div>
       <div id="contact"><h4>La xiriir</h4><a href="mailto:info@ilaysnews.com">info@ilaysnews.com</a><a href="#contact">Nagu saabsan</a><a href="#contact">Xayeysiis</a><a href="#contact">Siyaasadda asturnaanta</a><a href="/admin">Maamulka</a></div>
