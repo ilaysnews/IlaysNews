@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 170" role="img" aria-labelledby="title">
+<title id="title">ILAYS NEWS</title>
+<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe500"/><stop offset=".48" stop-color="#ff8a00"/><stop offset="1" stop-color="#ed1c24"/></linearGradient><linearGradient id="rays" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe500"/><stop offset="1" stop-color="#f04a13"/></linearGradient></defs>
+<g fill="url(#rays)"><path d="M89 112 14 78 82 125Z"/><path d="M105 92 48 35 119 105Z"/><path d="M135 76 108 9 150 72Z"/><path d="M177 67 174 0 194 67Z"/><path d="M217 76 250 10 231 82Z"/><path d="M248 94 302 39 262 109Z"/><path d="M270 116 340 83 278 132Z"/></g>
+<path d="M80 142 C101 91 143 65 184 65 C226 65 268 91 289 142Z" fill="url(#sun)" stroke="#fff" stroke-width="5"/>
+<text x="365" y="137" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="800" letter-spacing="-6" fill="#f5f6f8">ILAYS</text><text x="620" y="137" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="800" letter-spacing="-6" fill="#ef252b">NEWS</text></svg>
