@@ -40,7 +40,4 @@ $("#newsletterForm").addEventListener("submit", e => {
   $("#formMessage").textContent = "Mahadsanid! Foomkan waa tusaale frontend ah; backend ayaa loo baahan yahay si iimaylka loo kaydiyo.";
   $("#emailInput").value = "";
 });
-
-$("#languageToggle").addEventListener("click", () => {
-  alert("English version will be connected when bilingual content is added.");
-});
+\n
