@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="so"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2b"><title>Xaqiiji isdiiwaangelinta — ILAYS NEWS</title><link rel="stylesheet" href="/style.css"></head>
+<body><main style="min-height:70vh;display:grid;place-items:center;padding:32px"><section style="max-width:520px;text-align:center;background:#fff;padding:36px;border:1px solid #e7e9ec"><img src="/logo-icon.svg" alt="ILAYS NEWS" style="width:64px;height:64px"><h1 style="margin:18px 0">Xaqiijinta iimaylka</h1><p id="confirmationMessage">Waa la xaqiijinayaa...</p><a href="/" style="display:inline-block;margin-top:18px;color:#d83232">Ku noqo ILAYS NEWS</a></section></main>
+<script src="/supabase-config.js"></script>
+<script>
+(async()=>{
+ const message=document.getElementById("confirmationMessage");
+ const token=new URLSearchParams(location.search).get("token");
+ if(!token){message.textContent="Xiriirkan xaqiijintu ma saxna.";return;}
+ try{
+  const response=await fetch(window.ILAYS_SUPABASE_URL+"/functions/v1/newsletter",{method:"POST",headers:{"Content-Type":"application/json","apikey":window.ILAYS_SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action:"confirm",token})});
+  const result=await response.json().catch(()=>({error:"Adeegga xaqiijinta weli lama hawlgelin."}));
+  message.textContent=result.message||result.error||"Xaqiijintu ma guulaysan.";
+ }catch(error){message.textContent="Adeegga xaqiijintu hadda lama heli karo. Fadlan mar kale isku day.";}
+})();
+</script></body></html>

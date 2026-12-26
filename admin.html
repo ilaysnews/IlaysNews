@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2b"><title>Admin — ILAYS NEWS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-page">
+  <header class="admin-top"><a class="brand" href="/"><img class="brand-mark" src="/logo-icon.svg" alt=""><span class="brand-word">ILAYS<span>NEWS</span><small>NEWSROOM</small></span></a><div><button id="languageToggle" class="text-button" type="button">English</button> <a class="back-site" href="/">← Website-ka</a></div></header>
+  <main class="admin-wrap">
+    <section class="admin-login" id="loginPanel">
+      <span class="eyebrow">ILAYS NEWS CMS</span><h1>Ku soo gal maamulka</h1><p>Isticmaal iimaylka iyo furaha sirta ah ee koontadaada tifaftiraha.</p>
+      <form id="loginForm"><label for="loginEmail">Iimaylka</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Furaha sirta ah</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="admin-primary" type="submit">Soo gal</button><button type="button" id="forgotPassword" class="forgot-password">Ma illowday furaha sirta ah?</button><p class="admin-message" id="loginMessage" role="status"></p></form>
+    </section>
+    <section class="admin-login" id="resetRequestPanel" hidden>
+      <span class="eyebrow">ILAYS NEWS CMS</span><h1>Dib u deji furaha sirta ah</h1>
+      <p>Geli iimaylka koontadaada si aan kuugu dirno xiriirka dib-u-dejinta.</p>
+      <form id="resetRequestForm">
+        <label for="resetEmail">Iimaylkaaga</label>
+        <input id="resetEmail" type="email" autocomplete="email" required placeholder="Geli iimaylkaaga">
+        <button class="admin-primary" type="submit">Dir linkiga</button>
+        <button type="button" id="backToLoginFromReset" class="forgot-password">Ku noqo gelitaanka</button>
+        <p class="admin-message" id="resetRequestMessage" role="status"></p>
+      </form>
+    </section>
+    <section class="admin-login" id="recoveryPanel" hidden>
+      <span class="eyebrow">ILAYS NEWS CMS</span><h1>Samee furaha sirta ah cusub</h1>
+      <p>Geli furaha sirta ah ee cusub, kadibna ku noqo maamulka.</p>
+      <form id="recoveryForm">
+        <label for="newPassword">Furaha sirta ah cusub</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="confirmPassword">Xaqiiji furaha sirta ah</label>
+        <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="admin-primary" type="submit">Cusboonaysii furaha sirta ah</button>
+        <button type="button" id="backToLogin" class="forgot-password">Ku noqo gelitaanka</button>
+        <p class="admin-message" id="recoveryMessage" role="status"></p>
+      </form>
+    </section>
+    <section class="admin-dashboard" id="dashboard" hidden>
+      <div class="admin-heading"><div><span class="eyebrow">NEWSROOM</span><h1>Maamulka wararka</h1><p id="adminIdentity"></p></div><button id="signOut" class="admin-secondary">Ka bax</button></div>
+      <div class="admin-columns">
+        <aside class="article-list-panel"><div class="panel-heading"><h2>Maqaallada</h2><button id="newArticle" class="admin-secondary">+ War cusub</button></div><div id="articleList" class="article-list"></div></aside>
+        <section class="editor-panel"><div class="panel-heading"><h2 id="editorHeading">War cusub</h2><span id="saveState" class="save-state">Aan la kaydin</span></div>
+          <form id="articleForm">
+            <label for="articleTitle">Cinwaanka (Somali)</label><input id="articleTitle" maxlength="180" required placeholder="Cinwaanka warka"><label for="articleTitleEn">Title (English)</label><input id="articleTitleEn" maxlength="180" placeholder="Story title in English">
+            <label for="articleSummary">Soo koobid (Somali)</label><textarea id="articleSummary" rows="3" maxlength="360" placeholder="Sharaxaad kooban oo akhristaha soo jiidata"></textarea><label for="articleSummaryEn">Summary (English)</label><textarea id="articleSummaryEn" rows="3" maxlength="360" placeholder="Short English summary"></textarea>
+            <div class="editor-two"><div><label for="articleCategory">Qaybta</label><select id="articleCategory" required><option>Somaliland</option><option>Soomaaliya</option><option>Afrika</option><option>Dunida</option><option>Siyaasadda</option><option>Ganacsiga</option><option>Teknoolajiyada</option><option>Ciyaaraha</option><option>Aragti</option></select></div><div><label for="articleImageUrl">Sawirka hadda jira (URL)</label><input id="articleImageUrl" type="url" placeholder="Sawirka hadda jira"><label for="articleImage">Ama beddel sawirka</label><input id="articleImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
+            <div id="imagePreview" class="image-preview" hidden><img id="previewImage" alt="Sawirka warka"><button type="button" id="removeImage" class="remove-image">Ka saar sawirka</button></div>
+            <label for="articleBody">Qoraalka warbixinta (Somali)</label><textarea id="articleBody" class="article-body-input" rows="16" required placeholder="Halkan ku qor warbixinta oo dhan..."></textarea><label for="articleBodyEn">Article body (English)</label><textarea id="articleBodyEn" class="article-body-input" rows="16" placeholder="Write the full English article here..."></textarea>
+            <div class="editor-actions"><button type="submit" class="admin-secondary" id="saveDraft">Kaydi qabyo</button><button type="button" class="admin-primary" id="publishArticle">Daabac</button><button type="button" class="admin-danger" id="deleteArticle" hidden>Tirtir</button></div>
+            <p class="admin-message" id="editorMessage" role="status"></p>
+          </form>
+        </section>
+      </div>
+      <section class="newsletter-admin-panel">
+        <div class="panel-heading"><div><h2>Subscribers-ka Newsletter-ka</h2><p id="newsletterStats">Liiska dadka isdiiwaangeliyey</p></div><button id="refreshNewsletter" class="admin-secondary" type="button">Cusboonaysii</button></div>
+        <p id="newsletterAdminMessage" class="admin-message" role="status"></p>
+        <div class="newsletter-table-wrap"><table class="newsletter-table"><thead><tr><th>Email</th><th>Xaaladda</th><th>La diiwaangeliyey</th><th>La xaqiijiyey</th><th>Ficil</th></tr></thead><tbody id="newsletterSubscriberRows"><tr><td colspan="5">Soo dejin...</td></tr></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <script src="/supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/language.js"></script><script src="/admin.js"></script>
+</body></html>
