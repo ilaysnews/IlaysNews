@@ -8,7 +8,7 @@ function message(id,text){$(id).textContent=text||""}
 function slugify(s){return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"war"}
 async function approved(user){const {data,error}=await supabase.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();return !error&&!!data}
 async function showRecovery(){recoveryMode=true;$("loginPanel").hidden=true;$("dashboard").hidden=true;$("recoveryPanel").hidden=false;message("recoveryMessage","");}
-async function showSession(){if(recoveryMode)return;const {data:{session}}=await supabase.auth.getSession();$("recoveryPanel").hidden=true;if(!session){$("loginPanel").hidden=false;$("dashboard").hidden=true;return}if(!(await approved(session.user))){await supabase.auth.signOut();$("loginPanel").hidden=false;$("dashboard").hidden=true;message("loginMessage","Koontadan wali looma oggolaan maamulka. La xiriir maamulaha.");return}$("loginPanel").hidden=true;$("dashboard").hidden=false;$("adminIdentity").textContent=session.user.email;await loadArticles()}
+async function showSession(){if(recoveryMode)return;const {data:{session}}=await supabase.auth.getSession();$("recoveryPanel").hidden=true;if(!session){$("loginPanel").hidden=false;$("dashboard").hidden=true;return}if(!(await approved(session.user))){await supabase.auth.signOut();$("loginPanel").hidden=false;$("dashboard").hidden=true;message("loginMessage","Koontadan wali looma oggolaan maamulka. La xiriir maamulaha.");return}$("loginPanel").hidden=true;$("dashboard").hidden=false;$("adminIdentity").textContent=session.user.email;await loadArticles();await loadNewsletterSubscribers()}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const {error}=await supabase.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error){message("loginMessage","Soo geliddu ma guulaysan. Hubi iimaylka iyo furaha sirta ah.");return}await showSession()});
 $("forgotPassword").addEventListener("click",()=>{recoveryMode=false;$("loginPanel").hidden=true;$("recoveryPanel").hidden=true;$("resetRequestPanel").hidden=false;$("resetEmail").value=$("loginEmail").value.trim();message("resetRequestMessage","");$("resetEmail").focus()});
 $("backToLoginFromReset").addEventListener("click",()=>{$("resetRequestPanel").hidden=true;$("loginPanel").hidden=false;message("loginMessage","")});
@@ -28,5 +28,36 @@ let result;if(current){delete record.created_by;result=await supabase.from("arti
 $("articleForm").addEventListener("submit",e=>{e.preventDefault();save("draft")});
 $("publishArticle").addEventListener("click",()=>save("published"));
 $("deleteArticle").addEventListener("click",async()=>{if(!current||!confirm("Ma hubtaa inaad tirtirayso maqaalkan?"))return;const {error}=await supabase.from("articles").delete().eq("id",current.id);if(error){message("editorMessage",error.message);return}resetEditor();message("editorMessage","Maqaalka waa la tirtiray.")});
+
+async function newsletterAdminRequest(action, extra={}){
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.access_token)throw new Error("Fadlan dib u gal maamulka.");
+  const response=await fetch(window.ILAYS_SUPABASE_URL+"/functions/v1/newsletter",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","apikey":window.ILAYS_SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},
+    body:JSON.stringify({action,...extra})
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Codsiga ma guulaysan.");
+  return result;
+}
+async function loadNewsletterSubscribers(){
+  const rows=$("newsletterSubscriberRows"), stats=$("newsletterStats");
+  if(!rows)return;
+  rows.innerHTML='<tr><td colspan="5">Soo dejin...</td></tr>';
+  try{
+    const result=await newsletterAdminRequest("list");
+    const subscribers=result.subscribers||[];
+    const counts=subscribers.reduce((a,s)=>{a[s.status]=(a[s.status]||0)+1;return a},{});
+    stats.textContent=subscribers.length+" guud ahaan · "+(counts.confirmed||0)+" la xaqiijiyey · "+(counts.pending||0)+" sugaya";
+    const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    rows.innerHTML=subscribers.map(s=>'<tr><td>'+safe(s.email)+'</td><td><span class="newsletter-status '+safe(s.status)+'">'+safe(s.status)+'</span></td><td>'+ (s.created_at?new Date(s.created_at).toLocaleDateString():"—")+'</td><td>'+(s.confirmed_at?new Date(s.confirmed_at).toLocaleDateString():"—")+'</td><td><button class="newsletter-action" data-unsubscribe="'+safe(s.id)+'" '+(s.status==="unsubscribed"?"disabled":"")+'>Ka saar</button> <button class="newsletter-action danger" data-delete="'+safe(s.id)+'">Tirtir</button></td></tr>').join("")||'<tr><td colspan="5">Weli qof isma diiwaangelin.</td></tr>';
+    rows.querySelectorAll("[data-unsubscribe]").forEach(button=>button.addEventListener("click",async()=>{if(!confirm("Ma hubtaa inaad qofkan ka saarayso liiska?"))return;try{await newsletterAdminRequest("unsubscribe",{id:button.dataset.unsubscribe});await loadNewsletterSubscribers()}catch(e){message("newsletterAdminMessage",e.message)}}));
+    rows.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",async()=>{if(!confirm("Ma hubtaa inaad gebi ahaanba tirtirayso email-kan?"))return;try{await newsletterAdminRequest("delete",{id:button.dataset.delete});await loadNewsletterSubscribers()}catch(e){message("newsletterAdminMessage",e.message)}}));
+    message("newsletterAdminMessage","");
+  }catch(error){rows.innerHTML='<tr><td colspan="5">Liiska lama soo dejin. Hubi in adeegga newsletter-ka la dajiyey.</td></tr>';message("newsletterAdminMessage",error.message)}
+}
+$("refreshNewsletter")?.addEventListener("click",loadNewsletterSubscribers);
+
 supabase.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){setTimeout(showRecovery,0);return}if(event==="SIGNED_OUT")recoveryMode=false;setTimeout(showSession,0)});if(new URLSearchParams(window.location.hash.slice(1)).get("type")==="recovery"){showRecovery()}else{showSession()}
 })();
