@@ -50,7 +50,7 @@ $("#newsletterForm").addEventListener("submit", async e => {
       headers: { "Content-Type": "application/json", "apikey": window.ILAYS_SUPABASE_PUBLISHABLE_KEY },
       body: JSON.stringify({ action: "subscribe", email })
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => ({ error: "Adeegga xaqiijinta weli lama hawlgelin. Fadlan mar dambe isku day." }));
     if (!response.ok) throw new Error(result.error || "Diiwaangelintu ma guulaysan.");
     message.textContent = "Fadlan ka eeg iimaylkaaga xiriirka xaqiijinta.";
     emailInput.value = "";
