@@ -40,8 +40,7 @@ $("#searchForm").addEventListener("submit", async e => {
   try {
     const english = window.ILAYS_LANG?.() === "en";
     const safe = query.replace(/[,%()]/g, " ").trim();
-    const pattern = "%" + safe + "%";
-    const { data, error } = await dbSearch(pattern);
+      const { data, error } = await dbSearch(query);
     if (error) throw error;
     results.replaceChildren();
     if (!data?.length) {
@@ -65,12 +64,40 @@ $("#searchForm").addEventListener("submit", async e => {
     console.error("ILAYS NEWS search failed:", error);
   }
 });
-async function dbSearch(pattern) {
-  return window.supabase.createClient(window.ILAYS_SUPABASE_URL, window.ILAYS_SUPABASE_PUBLISHABLE_KEY)
+let ilaysSearchClient;
+async function dbSearch(query) {
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("Search service did not load. Please refresh and try again.");
+  }
+  if (!window.ILAYS_SUPABASE_URL || !window.ILAYS_SUPABASE_PUBLISHABLE_KEY) {
+    throw new Error("Search is not configured yet.");
+  }
+  if (!ilaysSearchClient) {
+    ilaysSearchClient = window.supabase.createClient(
+      window.ILAYS_SUPABASE_URL,
+      window.ILAYS_SUPABASE_PUBLISHABLE_KEY
+    );
+  }
+
+  // Remove PostgREST filter syntax characters from user input so a search
+  // term cannot break the OR filter. Keep Somali/English letters and numbers.
+  const safe = query.normalize("NFKC")
+    .replace(/[^\\p{L}\\p{N}\\s-]/gu, " ")
+    .trim()
+    .replace(/\\s+/g, " ");
+  if (!safe) return { data: [], error: null };
+
+  const pattern = "%" + safe + "%";
+  return ilaysSearchClient
     .from("articles")
-    .select("title,title_en,summary,summary_en,slug")
+    .select("title,title_en,summary,summary_en,slug,published_at")
     .eq("status", "published")
-    .or("title.ilike." + pattern + ",title_en.ilike." + pattern + ",summary.ilike." + pattern + ",summary_en.ilike." + pattern)
+    .or([
+      "title.ilike." + pattern,
+      "title_en.ilike." + pattern,
+      "summary.ilike." + pattern,
+      "summary_en.ilike." + pattern
+    ].join(","))
     .order("published_at", { ascending: false, nullsFirst: false })
     .limit(30);
 }
