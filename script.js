@@ -35,9 +35,54 @@ $("#searchForm").addEventListener("submit", e => {
   if(query) alert(`Raadinta “${query}” waxa lagu xiri doonaa CMS-ka marka backend-ka la dhiso.`);
 });
 
-$("#newsletterForm").addEventListener("submit", e => {
+// Newsletter signups are saved in the same Supabase project used by the CMS.
+const NEWSLETTER_SUPABASE_URL = "https://ifavddahbpjwfvrzwifb.supabase.co";
+const NEWSLETTER_SUPABASE_KEY = "sb_publishable_9sdVLo5gBnElTA44ULDIOA_U5bIZ5DA";
+const newsletterClient = window.supabase
+  ? window.supabase.createClient(NEWSLETTER_SUPABASE_URL, NEWSLETTER_SUPABASE_KEY)
+  : null;
+
+$("#newsletterForm").addEventListener("submit", async e => {
   e.preventDefault();
-  $("#formMessage").textContent = "Mahadsanid! Foomkan waa tusaale frontend ah; backend ayaa loo baahan yahay si iimaylka loo kaydiyo.";
-  $("#emailInput").value = "";
+
+  const emailInput = $("#emailInput");
+  const submitButton = $("#newsletterForm button[type='submit']");
+  const message = $("#formMessage");
+  const email = emailInput.value.trim().toLowerCase();
+
+  if (!newsletterClient) {
+    message.textContent = "Adeegga diiwaangelintu hadda ma shaqaynayo. Fadlan mar kale isku day.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  message.textContent = "Waa la diiwaangelinayaa...";
+
+  try {
+    const { error } = await newsletterClient
+      .from("newsletter_subscribers")
+      .insert({ email });
+
+    if (error) {
+      if (error.code === "23505") {
+        message.textContent = "Email-kan hore ayuu uga diiwaangashan yahay.";
+      } else {
+        console.error("Newsletter signup error:", error);
+        message.textContent = "Diiwaangelintu way fashilantay. Fadlan mar kale isku day.";
+      }
+      return;
+    }
+
+    message.textContent = "Waad ku mahadsan tahay! Email-kaaga waa la diiwaangeliyey. Wax email ah hadda lama soo dirin.";
+    emailInput.value = "";
+  } catch (error) {
+    console.error("Newsletter signup error:", error);
+    message.textContent = "Diiwaangelintu way fashilantay. Fadlan mar kale isku day.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
-\n
+
+$("#languageToggle").addEventListener("click", () => {
+  alert("English version will be connected when bilingual content is added.");
+});
