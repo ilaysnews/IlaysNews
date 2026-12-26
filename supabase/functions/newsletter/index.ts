@@ -42,14 +42,17 @@ Deno.serve(async (req) => {
     const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
     const token = Array.from(tokenBytes).map((b) => b.toString(16).padStart(2, "0")).join("");
     const tokenHash = await sha256(token);
-    const { data: existing } = await db.from("newsletter_subscribers").select("id,status").ilike("email", email).maybeSingle();
+    const { data: existing } = await db.from("newsletter_subscribers").select("id,status,created_at").ilike("email", email).maybeSingle();
 
     if (existing?.status === "confirmed") {
       return json({ message: "If this address can subscribe, a confirmation email will be sent." });
     }
+    if (existing?.status === "pending" && Date.now() - Date.parse(existing.created_at) < 60_000) {
+      return json({ message: "If this address can subscribe, a confirmation email will be sent." });
+    }
     if (existing) {
       const { error } = await db.from("newsletter_subscribers")
-        .update({ status: "pending", confirmation_token_hash: tokenHash, confirmed_at: null, unsubscribed_at: null })
+        .update({ status: "pending", confirmation_token_hash: tokenHash, confirmed_at: null, unsubscribed_at: null, created_at: new Date().toISOString() })
         .eq("id", existing.id);
       if (error) return json({ error: "Could not save subscription." }, 500);
     } else {
@@ -81,8 +84,8 @@ Deno.serve(async (req) => {
     if (!/^[a-f0-9]{64}$/.test(token)) return json({ error: "This confirmation link is invalid or expired." }, 400);
     const tokenHash = await sha256(token);
     const { data, error } = await db.from("newsletter_subscribers")
-      .select("id").eq("confirmation_token_hash", tokenHash).eq("status", "pending").maybeSingle();
-    if (error || !data) return json({ error: "This confirmation link is invalid or expired." }, 400);
+      .select("id,created_at").eq("confirmation_token_hash", tokenHash).eq("status", "pending").maybeSingle();
+    if (error || !data || Date.now() - Date.parse(data.created_at) > 24 * 60 * 60 * 1000) return json({ error: "This confirmation link is invalid or expired." }, 400);
     const { error: updateError } = await db.from("newsletter_subscribers")
       .update({ status: "confirmed", confirmation_token_hash: null, confirmed_at: new Date().toISOString() })
       .eq("id", data.id);
