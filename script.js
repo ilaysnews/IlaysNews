@@ -75,7 +75,6 @@ async function dbSearch(pattern) {
     .limit(30);
 }
 
- uses the secure Supabase Edge Function; no public database insert.
 $("#newsletterForm").addEventListener("submit", async e => {
   e.preventDefault();
   const emailInput = $("#emailInput");
