@@ -29,13 +29,53 @@ function closeSearch(){ modal.classList.remove("open"); modal.setAttribute("aria
 $("#searchClose").addEventListener("click", closeSearch);
 modal.addEventListener("click", e => { if(e.target === modal) closeSearch(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeSearch(); });
-$("#searchForm").addEventListener("submit", e => {
+$("#searchForm").addEventListener("submit", async e => {
   e.preventDefault();
   const query = $("#searchInput").value.trim();
-  if(query) alert(`Raadinta “${query}” waxa lagu xiri doonaa CMS-ka marka backend-ka la dhiso.`);
+  const results = $("#searchResults");
+  const hint = $("#searchHint");
+  if (!query) { $("#searchInput").focus(); return; }
+  results.replaceChildren();
+  hint.textContent = window.ILAYS_LANG?.() === "en" ? "Searching..." : "Waa la raadinayaa...";
+  try {
+    const english = window.ILAYS_LANG?.() === "en";
+    const safe = query.replace(/[,%()]/g, " ").trim();
+    const pattern = "%" + safe + "%";
+    const { data, error } = await dbSearch(pattern);
+    if (error) throw error;
+    results.replaceChildren();
+    if (!data?.length) {
+      hint.textContent = english ? "No matching articles found." : "Wax war ah lagama helin raadintaada.";
+      return;
+    }
+    hint.textContent = (english ? "Search results: " : "Natiijooyinka raadinta: ") + data.length;
+    data.forEach(article => {
+      const link = document.createElement("a");
+      link.className = "search-result";
+      link.href = "/article/" + encodeURIComponent(article.slug);
+      const title = document.createElement("strong");
+      title.textContent = (english && article.title_en) || article.title;
+      const summary = document.createElement("span");
+      summary.textContent = (english && article.summary_en) || article.summary || "";
+      link.append(title, summary);
+      results.append(link);
+    });
+  } catch (error) {
+    hint.textContent = window.ILAYS_LANG?.() === "en" ? "Search is temporarily unavailable. Please try again." : "Raadintu hadda ma shaqaynayso. Fadlan mar kale isku day.";
+    console.error("ILAYS NEWS search failed:", error);
+  }
 });
+async function dbSearch(pattern) {
+  return window.supabase.createClient(window.ILAYS_SUPABASE_URL, window.ILAYS_SUPABASE_PUBLISHABLE_KEY)
+    .from("articles")
+    .select("title,title_en,summary,summary_en,slug")
+    .eq("status", "published")
+    .or("title.ilike." + pattern + ",title_en.ilike." + pattern + ",summary.ilike." + pattern + ",summary_en.ilike." + pattern)
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .limit(30);
+}
 
-// Newsletter uses the secure Supabase Edge Function; no public database insert.
+ uses the secure Supabase Edge Function; no public database insert.
 $("#newsletterForm").addEventListener("submit", async e => {
   e.preventDefault();
   const emailInput = $("#emailInput");
