@@ -1,23 +1,139 @@
 (async function(){
-const {createClient}=window.supabase;
-const db=createClient(window.ILAYS_SUPABASE_URL,window.ILAYS_SUPABASE_PUBLISHABLE_KEY);
-const {data,error}=await db.from("articles").select("title,title_en,slug,summary,summary_en,category,category_en,image_url,published_at").eq("status","published").eq("is_demo",true);
-if(error){console.error("ILAYS NEWS CMS:",error.message);return;}
-const stories=Object.fromEntries((data||[]).map(a=>[a.slug,a]));
-const english=window.ILAYS_LANG&&window.ILAYS_LANG()==="en";
-const value=(a,field)=>english&&a[field+"_en"]?a[field+"_en"]:a[field];
-const txt=(el,v)=>{if(el&&v!=null)el.textContent=v;};
-const img=(el,a)=>{if(el&&a&&a.image_url){el.src=a.image_url;el.alt=value(a,"title")||el.alt;}};
-const href=(el,a)=>{if(el&&a)el.href="/article/"+encodeURIComponent(a.slug);};
-const lead=stories["lead-wararka-waaweyn"],lr=document.querySelector(".lead-story");
-if(lead&&lr){img(lr.querySelector(".lead-image img"),lead);txt(lr.querySelector(".lead-copy h1"),value(lead,"title"));txt(lr.querySelector(".lead-copy p"),value(lead,"summary"));txt(lr.querySelector(".lead-copy .category"),value(lead,"category"));href(lr.querySelector(".read-link"),lead);href(lr.querySelector(".lead-image"),lead);}
-["ganacsiga-tusaale","dunida-tusaale","tiknoolajiyada-tusaale"].forEach((s,i)=>{const a=stories[s],r=document.querySelectorAll(".side-story")[i];if(!a||!r)return;img(r.querySelector("img"),a);txt(r.querySelector("h2"),value(a,"title"));txt(r.querySelector(".category"),value(a,"category"));href(r.querySelector(".small-arrow"),a);});
-["siyaasadda-tusaale","falanqayn-dhaqaale-tusaale","ciyaaraha-tusaale"].forEach((s,i)=>{const a=stories[s],r=document.querySelectorAll(".news-card")[i];if(!a||!r)return;img(r.querySelector(":scope > img"),a);txt(r.querySelector("h3"),value(a,"title"));txt(r.querySelector(".card-body p"),value(a,"summary"));txt(r.querySelector(".category"),value(a,"category"));href(r.querySelector(".read-more"),a);});
-const region=stories["somaliland-magaalooyin-tusaale"],rr=document.querySelector(".region-feature");
-if(region&&rr){img(rr.querySelector("img"),region);txt(rr.querySelector("h3"),value(region,"title"));href(rr,region);}
-const africa=stories["afrika-tusaale"],wide=document.querySelector(".wide-card");
-if(africa&&wide){img(wide.querySelector("img"),africa);txt(wide.querySelector("h3"),value(africa,"title"));txt(wide.querySelector("p"),value(africa,"summary"));href(wide.querySelector(".read-more"),africa);}
-["soomaaliya-tusaale","bariga-afrika-tusaale","dhacdooyinka-caalamka-tusaale"].forEach((s,i)=>{const a=stories[s],r=document.querySelectorAll(".brief-list article")[i];if(!a||!r)return;txt(r.querySelector("h3"),value(a,"title"));txt(r.querySelector(".category"),value(a,"category"));href(r,a);});
-const op=stories["aragti-xaqiiqooyinka-tusaale"],or=document.querySelector(".opinion-grid > article");
-if(op&&or){txt(or.querySelector("h3"),value(op,"title"));txt(or.querySelector("p"),value(op,"summary"));img(document.querySelector(".opinion-image img"),op);href(or,op);}
+  const { createClient } = window.supabase;
+  const db = createClient(window.ILAYS_SUPABASE_URL, window.ILAYS_SUPABASE_PUBLISHABLE_KEY);
+
+  const { data, error } = await db
+    .from("articles")
+    .select("title,title_en,slug,summary,summary_en,category,category_en,image_url,published_at")
+    .eq("status", "published")
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("updated_at", { ascending: false })
+    .limit(20);
+
+  if (error) {
+    console.error("ILAYS NEWS: Could not load published articles:", error.message);
+    return;
+  }
+
+  const articles = data || [];
+  if (!articles.length) return;
+
+  const english = window.ILAYS_LANG && window.ILAYS_LANG() === "en";
+  const value = (article, field) =>
+    (english && article[field + "_en"]) || article[field] || "";
+
+  const setText = (element, text) => {
+    if (element && text) element.textContent = text;
+  };
+
+  const setImage = (element, article) => {
+    if (!element || !article.image_url) return;
+    element.src = article.image_url;
+    element.alt = value(article, "title");
+  };
+
+  const setLink = (element, article) => {
+    if (element && article.slug) {
+      element.href = "/article/" + encodeURIComponent(article.slug);
+    }
+  };
+
+  const setTime = (element, article) => {
+    if (!element || !article.published_at) return;
+    const date = new Date(article.published_at);
+    element.textContent = date.toLocaleDateString(english ? "en-US" : "so-SO", {
+      month: "short", day: "numeric"
+    });
+  };
+
+  function fillStory(root, article, selectors) {
+    if (!root || !article) return;
+    setText(root.querySelector(selectors.title), value(article, "title"));
+    setText(root.querySelector(selectors.summary), value(article, "summary"));
+    setText(root.querySelector(selectors.category), value(article, "category"));
+    setImage(root.querySelector(selectors.image), article);
+    setLink(root.querySelector(selectors.link), article);
+    setTime(root.querySelector("time, .light-meta"), article);
+  }
+
+  // The lead story is always the newest published article.
+  const lead = document.querySelector(".lead-story");
+  fillStory(lead, articles[0], {
+    title: ".lead-copy h1",
+    summary: ".lead-copy p",
+    category: ".lead-copy .category",
+    image: ".lead-image img",
+    link: ".read-link"
+  });
+  setLink(lead && lead.querySelector(".lead-image"), articles[0]);
+
+  // Three supporting stories.
+  document.querySelectorAll(".side-story").forEach((card, index) => {
+    const article = articles[index + 1];
+    if (!article) { card.hidden = true; return; }
+    card.hidden = false;
+    fillStory(card, article, {
+      title: "h2",
+      summary: ".summary",
+      category: ".category",
+      image: "img",
+      link: ".small-arrow"
+    });
+  });
+
+  // Latest-news cards show the next three published articles.
+  document.querySelectorAll(".news-card").forEach((card, index) => {
+    const article = articles[index + 4];
+    if (!article) { card.hidden = true; return; }
+    card.hidden = false;
+    fillStory(card, article, {
+      title: "h3",
+      summary: ".card-body p",
+      category: ".category",
+      image: ":scope > img",
+      link: ".read-more"
+    });
+  });
+
+  // Keep lower homepage sections connected to real published stories too.
+  const regionArticle = articles[7];
+  const region = document.querySelector(".region-feature");
+  if (regionArticle && region) {
+    fillStory(region, regionArticle, {
+      title: "h3", summary: ".light-meta", category: ".category",
+      image: "img", link: null
+    });
+    setLink(region, regionArticle);
+  }
+
+  const africaArticle = articles[8];
+  const wide = document.querySelector(".wide-card");
+  if (africaArticle && wide) {
+    fillStory(wide, africaArticle, {
+      title: "h3", summary: "p", category: ".category",
+      image: "img", link: ".read-more"
+    });
+  }
+
+  document.querySelectorAll(".brief-list article").forEach((card, index) => {
+    const article = articles[index + 9];
+    if (!article) { card.hidden = true; return; }
+    card.hidden = false;
+    fillStory(card, article, {
+      title: "h3", summary: null, category: ".category",
+      image: "img", link: null
+    });
+    setLink(card, article);
+  });
+
+  const opinionArticle = articles[12];
+  const opinion = document.querySelector(".opinion-grid > article");
+  if (opinionArticle && opinion) {
+    fillStory(opinion, opinionArticle, {
+      title: "h3", summary: "p", category: ".category",
+      image: null, link: null
+    });
+    setImage(document.querySelector(".opinion-image img"), opinionArticle);
+    setLink(opinion, opinionArticle);
+  }
 })();
