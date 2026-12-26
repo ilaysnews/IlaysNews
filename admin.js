@@ -37,7 +37,7 @@ async function newsletterAdminRequest(action, extra={}){
     headers:{"Content-Type":"application/json","apikey":window.ILAYS_SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},
     body:JSON.stringify({action,...extra})
   });
-  const result=await response.json();
+  const result=await response.json().catch(()=>({error:"Adeegga newsletter-ka weli lama hawlgelin."}));
   if(!response.ok)throw new Error(result.error||"Codsiga ma guulaysan.");
   return result;
 }
