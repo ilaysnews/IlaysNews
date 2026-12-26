@@ -5,7 +5,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const {data,error}=await client.from("articles").select("title,slug,summary,category,image_url,published_at").eq("status","published").order("published_at",{ascending:false}).limit(30);
 if(error){console.error("ILAYS News feed:",error.message);return}
 const articles=data||[];
-const date=a=>a.published_at?new Date(a.published_at).toLocaleString("so-SO",{dateStyle:"medium",timeStyle:"short"}):"ILAYS NEWS";
+// Keep the original editorial demo content and photography until the first article is published.\nif(articles.length===0){console.info("ILAYS NEWS: showing original homepage examples; no published Supabase articles yet.");return;}\nconst date=a=>a.published_at?new Date(a.published_at).toLocaleString("so-SO",{dateStyle:"medium",timeStyle:"short"}):"ILAYS NEWS";
 const url=a=>"/article/"+encodeURIComponent(a.slug);
 const image=(a,cls="")=>a.image_url?'<img class="'+cls+'" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'<div class="'+cls+' news-placeholder" aria-hidden="true"></div>';
 const lead=document.querySelector(".lead-story");
