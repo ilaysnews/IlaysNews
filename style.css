@@ -6,3 +6,15 @@
 .region-feature-link{display:block;position:relative;height:100%;min-height:250px;color:#fff}.region-feature-link>div{position:absolute;z-index:1;bottom:18px;left:20px;right:20px}.region-feature-link img{width:100%;height:100%;min-height:250px;object-fit:cover;display:block}.region-feature-link .news-placeholder{min-height:250px}.news-placeholder{background:linear-gradient(135deg,#e9edf1,#cbd2da)}
 /* Clear labels for CMS demonstration stories */
 .demo-label{display:inline-block;background:#fff2d9;color:#81520b;border:1px solid #f0d6a5;border-radius:2px;padding:4px 7px;font:800 9px/1.2 var(--sans);letter-spacing:.8px;white-space:nowrap}.demo-check{display:flex!important;align-items:center;gap:9px;margin:16px 0!important;padding:12px;background:#fff8e9;border:1px solid #efd9ad;color:#77500f;font-size:13px!important}.demo-check input{width:18px;height:18px}
+
+/* CMS feed compatibility: keep the original homepage image geometry and layout. */
+.news-card>a{display:block;overflow:hidden}
+.news-card>a>img{width:100%;height:190px;object-fit:cover;display:block}
+.news-card>a>.news-placeholder{width:100%;height:190px}
+.region-feature-link{display:block;position:relative;width:100%;height:100%;color:inherit}
+.region-feature-link>img{width:100%;height:100%;object-fit:cover;display:block}
+.region-feature-link>div{position:absolute;z-index:1;bottom:18px;left:20px;right:20px}
+.side-story>a{display:block;width:126px;height:115px;overflow:hidden}
+.side-story>a>img{width:126px;height:115px;object-fit:cover;display:block}
+@media(max-width:1000px){.side-story>a{width:100px;height:105px}.side-story>a>img{width:100px;height:105px}}
+@media(max-width:760px){.side-story>a{width:100%;height:100%;min-height:115px}.side-story>a>img{width:100%;height:115px}}
