@@ -31,3 +31,27 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 .dark-mode .topic-icon{filter:saturate(.85) brightness(.9)}
 @media(max-width:760px){.menu-toggle{display:grid}.icon-button{width:38px;height:38px}.search-open{width:40px;height:40px}.subscribe-link{border-radius:8px;padding:12px 14px;min-height:42px}.topic-grid>a{min-height:70px}.ticker-control{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Geeska-inspired editorial masthead treatment for ILAYS NEWS */
+.masthead-inner{min-height:124px;height:124px}
+.masthead .brand{gap:15px}
+.masthead .brand-mark{width:54px;height:54px;border-radius:14px;box-shadow:0 5px 13px rgba(16,27,43,.16),inset 0 1px 0 rgba(255,255,255,.55)}
+.masthead .brand-word{font-family:var(--serif);font-size:39px;font-weight:800;letter-spacing:-1.9px;line-height:.88;color:#111923}
+.masthead .brand-word>span{font-family:var(--serif);font-weight:700;color:var(--red);letter-spacing:-1.6px;margin-left:5px}
+.masthead .brand-word small{font:700 8px var(--sans);letter-spacing:2.5px;margin-top:10px;color:#7c8490}
+.masthead .search-open{position:relative;width:48px;height:48px;border:1px solid rgba(255,255,255,.9);border-radius:16px;background:linear-gradient(145deg,#fff 5%,#f0f2f5 55%,#dfe3e8 100%);box-shadow:0 7px 0 #cbd0d7,0 10px 17px rgba(16,27,43,.16),inset 0 2px 3px rgba(255,255,255,.95);color:#172233;transition:transform .18s ease,box-shadow .18s ease}
+.masthead .search-open svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.18))}
+.masthead .search-open:hover{transform:translateY(-2px);box-shadow:0 9px 0 #cbd0d7,0 13px 19px rgba(16,27,43,.19),inset 0 2px 3px rgba(255,255,255,.95)}
+.masthead .search-open:active{transform:translateY(4px);box-shadow:0 2px 0 #cbd0d7,0 4px 9px rgba(16,27,43,.14),inset 0 2px 3px rgba(255,255,255,.95)}
+@media(max-width:760px){
+ .masthead-inner{height:88px;min-height:88px}
+ .masthead .brand{gap:10px}
+ .masthead .brand-mark{width:43px;height:43px;border-radius:11px}
+ .masthead .brand-word{font-size:29px;letter-spacing:-1.4px}
+ .masthead .brand-word>span{letter-spacing:-1.2px;margin-left:3px}
+ .masthead .brand-word small{font-size:6px;letter-spacing:1.6px;margin-top:7px}
+ .masthead .search-open{width:42px;height:42px;border-radius:14px}
+ .header-actions{gap:10px}
+}
+@media(max-width:370px){.masthead .brand-word{font-size:25px}.masthead .brand-mark{width:39px;height:39px}}
