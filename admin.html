@@ -12,7 +12,20 @@
   <main class="admin-wrap">
     <section class="admin-login" id="loginPanel">
       <span class="eyebrow">ILAYS NEWS CMS</span><h1>Ku soo gal maamulka</h1><p>Isticmaal iimaylka iyo furaha sirta ah ee koontadaada tifaftiraha.</p>
-      <form id="loginForm"><label for="loginEmail">Iimaylka</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Furaha sirta ah</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="admin-primary" type="submit">Soo gal</button><p class="admin-message" id="loginMessage" role="status"></p></form>
+      <form id="loginForm"><label for="loginEmail">Iimaylka</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Furaha sirta ah</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="admin-primary" type="submit">Soo gal</button><button type="button" id="forgotPassword" class="forgot-password">Ma illowday furaha sirta ah?</button><p class="admin-message" id="loginMessage" role="status"></p></form>
+    </section>
+    <section class="admin-login" id="recoveryPanel" hidden>
+      <span class="eyebrow">ILAYS NEWS CMS</span><h1>Samee furaha sirta ah cusub</h1>
+      <p>Geli furaha sirta ah ee cusub, kadibna ku noqo maamulka.</p>
+      <form id="recoveryForm">
+        <label for="newPassword">Furaha sirta ah cusub</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="confirmPassword">Xaqiiji furaha sirta ah</label>
+        <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="admin-primary" type="submit">Cusboonaysii furaha sirta ah</button>
+        <button type="button" id="backToLogin" class="forgot-password">Ku noqo gelitaanka</button>
+        <p class="admin-message" id="recoveryMessage" role="status"></p>
+      </form>
     </section>
     <section class="admin-dashboard" id="dashboard" hidden>
       <div class="admin-heading"><div><span class="eyebrow">NEWSROOM</span><h1>Maamulka wararka</h1><p id="adminIdentity"></p></div><button id="signOut" class="admin-secondary">Ka bax</button></div>
