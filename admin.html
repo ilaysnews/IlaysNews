@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2b"><title>Admin — ILAYS NEWS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-page">
+  <header class="admin-top"><a class="brand" href="/"><img class="brand-mark" src="/logo-icon.svg" alt=""><span class="brand-word">ILAYS<span>NEWS</span><small>NEWSROOM</small></span></a><a class="back-site" href="/">← Website-ka</a></header>
+  <main class="admin-wrap">
+    <section class="admin-login" id="loginPanel">
+      <span class="eyebrow">ILAYS NEWS CMS</span><h1>Ku soo gal maamulka</h1><p>Isticmaal iimaylka iyo furaha sirta ah ee koontadaada tifaftiraha.</p>
+      <form id="loginForm"><label for="loginEmail">Iimaylka</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Furaha sirta ah</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="admin-primary" type="submit">Soo gal</button><p class="admin-message" id="loginMessage" role="status"></p></form>
+    </section>
+    <section class="admin-dashboard" id="dashboard" hidden>
+      <div class="admin-heading"><div><span class="eyebrow">NEWSROOM</span><h1>Maamulka wararka</h1><p id="adminIdentity"></p></div><button id="signOut" class="admin-secondary">Ka bax</button></div>
+      <div class="admin-columns">
+        <aside class="article-list-panel"><div class="panel-heading"><h2>Maqaallada</h2><button id="newArticle" class="admin-secondary">+ War cusub</button></div><div id="articleList" class="article-list"></div></aside>
+        <section class="editor-panel"><div class="panel-heading"><h2 id="editorHeading">War cusub</h2><span id="saveState" class="save-state">Aan la kaydin</span></div>
+          <form id="articleForm">
+            <label for="articleTitle">Cinwaanka</label><input id="articleTitle" maxlength="180" required placeholder="Cinwaanka warka">
+            <label for="articleSummary">Soo koobid</label><textarea id="articleSummary" rows="3" maxlength="360" placeholder="Sharaxaad kooban oo akhristaha soo jiidata"></textarea>
+            <div class="editor-two"><div><label for="articleCategory">Qaybta</label><select id="articleCategory" required><option>Somaliland</option><option>Soomaaliya</option><option>Afrika</option><option>Dunida</option><option>Siyaasadda</option><option>Ganacsiga</option><option>Teknoolajiyada</option><option>Ciyaaraha</option><option>Aragti</option></select></div><div><label for="articleImage">Sawirka warka</label><input id="articleImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div></div>
+            <div id="imagePreview" class="image-preview" hidden><img id="previewImage" alt="Sawirka warka"><button type="button" id="removeImage" class="remove-image">Ka saar sawirka</button></div>
+            <label for="articleBody">Qoraalka warbixinta</label><textarea id="articleBody" class="article-body-input" rows="16" required placeholder="Halkan ku qor warbixinta oo dhan..."></textarea>
+            <div class="editor-actions"><button type="submit" class="admin-secondary" id="saveDraft">Kaydi qabyo</button><button type="button" class="admin-primary" id="publishArticle">Daabac</button><button type="button" class="admin-danger" id="deleteArticle" hidden>Tirtir</button></div>
+            <p class="admin-message" id="editorMessage" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/admin.js"></script>
+</body></html>
