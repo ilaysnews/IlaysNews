@@ -4,7 +4,7 @@ Responsive editorial website with a Supabase-powered article CMS.
 
 ## Admin access
 - Visit `/admin` and sign in with a Supabase Auth email/password account.
-- The website provides **no public sign-up form**.
+- The website provides **no public sign-up form**. Also disable public registrations in Supabase Dashboard → Authentication → Settings (User Signups / Allow new users to sign up), so the Auth API cannot accept self-registration.
 - A project owner creates editor accounts in Supabase Dashboard → Authentication → Users → Add user (or sends an invite).
 - Then approve the account by inserting its Auth user UUID into the allow-list:
   ```sql
