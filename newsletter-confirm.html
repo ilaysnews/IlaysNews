@@ -9,7 +9,7 @@
  if(!token){message.textContent="Xiriirkan xaqiijintu ma saxna.";return;}
  try{
   const response=await fetch(window.ILAYS_SUPABASE_URL+"/functions/v1/newsletter",{method:"POST",headers:{"Content-Type":"application/json","apikey":window.ILAYS_SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action:"confirm",token})});
-  const result=await response.json();
+  const result=await response.json().catch(()=>({error:"Adeegga xaqiijinta weli lama hawlgelin."}));
   message.textContent=result.message||result.error||"Xaqiijintu ma guulaysan.";
  }catch(error){message.textContent="Adeegga xaqiijintu hadda lama heli karo. Fadlan mar kale isku day.";}
 })();
