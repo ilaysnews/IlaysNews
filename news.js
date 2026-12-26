@@ -4,7 +4,8 @@ const db=createClient(window.ILAYS_SUPABASE_URL,window.ILAYS_SUPABASE_PUBLISHABL
 const {data,error}=await db.from("articles").select("title,title_en,slug,summary,summary_en,category,category_en,image_url,published_at").eq("status","published").eq("is_demo",true);
 if(error){console.error("ILAYS NEWS CMS:",error.message);return;}
 const stories=Object.fromEntries((data||[]).map(a=>[a.slug,a]));
-const english=window.ILAYS_LANG&&window.ILAYS_LANG()==="en";\nconst value=(a,field)=>english&&a[field+"_en"]?a[field+"_en"]:a[field];\nconst txt=(el,v)=>{if(el&&v!=null)el.textContent=v;};
+const english=window.ILAYS_LANG&&window.ILAYS_LANG()==="en";
+const value=(a,field)=>english&&a[field+"_en"]?a[field+"_en"]:a[field];\nconst txt=(el,v)=>{if(el&&v!=null)el.textContent=v;};
 const img=(el,a)=>{if(el&&a&&a.image_url){el.src=a.image_url;el.alt=a.title||el.alt;}};
 const href=(el,a)=>{if(el&&a)el.href="/article/"+encodeURIComponent(a.slug);};
 const lead=stories["lead-wararka-waaweyn"],lr=document.querySelector(".lead-story");
