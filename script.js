@@ -35,49 +35,27 @@ $("#searchForm").addEventListener("submit", e => {
   if(query) alert(`Raadinta “${query}” waxa lagu xiri doonaa CMS-ka marka backend-ka la dhiso.`);
 });
 
-// Newsletter signups are saved in the same Supabase project used by the CMS.
-const NEWSLETTER_SUPABASE_URL = "https://ifavddahbpjwfvrzwifb.supabase.co";
-const NEWSLETTER_SUPABASE_KEY = "sb_publishable_9sdVLo5gBnElTA44ULDIOA_U5bIZ5DA";
-const newsletterClient = window.supabase
-  ? window.supabase.createClient(NEWSLETTER_SUPABASE_URL, NEWSLETTER_SUPABASE_KEY)
-  : null;
-
+// Newsletter uses the secure Supabase Edge Function; no public database insert.
 $("#newsletterForm").addEventListener("submit", async e => {
   e.preventDefault();
-
   const emailInput = $("#emailInput");
   const submitButton = $("#newsletterForm button[type='submit']");
   const message = $("#formMessage");
   const email = emailInput.value.trim().toLowerCase();
-
-  if (!newsletterClient) {
-    message.textContent = "Adeegga diiwaangelintu hadda ma shaqaynayo. Fadlan mar kale isku day.";
-    return;
-  }
-
   submitButton.disabled = true;
-  message.textContent = "Waa la diiwaangelinayaa...";
-
+  message.textContent = "Waa la dirayaa...";
   try {
-    const { error } = await newsletterClient
-      .from("newsletter_subscribers")
-      .insert({ email });
-
-    if (error) {
-      if (error.code === "23505") {
-        message.textContent = "Email-kan hore ayuu uga diiwaangashan yahay.";
-      } else {
-        console.error("Newsletter signup error:", error);
-        message.textContent = "Diiwaangelintu way fashilantay. Fadlan mar kale isku day.";
-      }
-      return;
-    }
-
-    message.textContent = "Waad ku mahadsan tahay! Email-kaaga waa la diiwaangeliyey. Wax email ah hadda lama soo dirin.";
+    const response = await fetch(window.ILAYS_SUPABASE_URL + "/functions/v1/newsletter", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": window.ILAYS_SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify({ action: "subscribe", email })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Diiwaangelintu ma guulaysan.");
+    message.textContent = "Fadlan ka eeg iimaylkaaga xiriirka xaqiijinta.";
     emailInput.value = "";
   } catch (error) {
-    console.error("Newsletter signup error:", error);
-    message.textContent = "Diiwaangelintu way fashilantay. Fadlan mar kale isku day.";
+    message.textContent = error.message || "Diiwaangelintu way fashilantay. Fadlan mar kale isku day.";
   } finally {
     submitButton.disabled = false;
   }
