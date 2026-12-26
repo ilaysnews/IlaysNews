@@ -39,8 +39,7 @@ $("#searchForm").addEventListener("submit", async e => {
   hint.textContent = window.ILAYS_LANG?.() === "en" ? "Searching..." : "Waa la raadinayaa...";
   try {
     const english = window.ILAYS_LANG?.() === "en";
-    const safe = query.replace(/[,%()]/g, " ").trim();
-      const { data, error } = await dbSearch(query);
+    const { data, error } = await dbSearch(query);
     if (error) throw error;
     results.replaceChildren();
     if (!data?.length) {
