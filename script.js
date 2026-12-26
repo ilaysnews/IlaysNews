@@ -61,6 +61,4 @@ $("#newsletterForm").addEventListener("submit", async e => {
   }
 });
 
-$("#languageToggle").addEventListener("click", () => {
-  alert("English version will be connected when bilingual content is added.");
-});
+// Language switching is handled by /language.js on the homepage and article pages.
