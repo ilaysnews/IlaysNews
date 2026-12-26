@@ -35,10 +35,48 @@ $("#searchForm").addEventListener("submit", e => {
   if(query) alert(`Raadinta “${query}” waxa lagu xiri doonaa CMS-ka marka backend-ka la dhiso.`);
 });
 
-$("#newsletterForm").addEventListener("submit", e => {
+// Supabase public client: this publishable key is safe to use in browser code.
+// Database permissions are limited by Row Level Security.
+const NEWSLETTER_SUPABASE_URL = "https://ifavddahbpjwfvrzwifb.supabase.co";
+const NEWSLETTER_SUPABASE_KEY = "sb_publishable_9sdVLo5gBnElTA44ULDIOA_U5bIZ5DA";
+const newsletterClient = window.supabase
+  ? window.supabase.createClient(NEWSLETTER_SUPABASE_URL, NEWSLETTER_SUPABASE_KEY)
+  : null;
+
+$("#newsletterForm").addEventListener("submit", async e => {
   e.preventDefault();
-  $("#formMessage").textContent = "Mahadsanid! Foomkan waa tusaale frontend ah; backend ayaa loo baahan yahay si iimaylka loo kaydiyo.";
-  $("#emailInput").value = "";
+
+  const emailInput = $("#emailInput");
+  const submitButton = $("#newsletterForm button[type='submit']");
+  const message = $("#formMessage");
+  const email = emailInput.value.trim().toLowerCase();
+
+  if (!newsletterClient) {
+    message.textContent = "Adeegga diiwaangelintu hadda ma shaqaynayo. Fadlan mar kale isku day.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  message.textContent = "Waa la diiwaangelinayaa...";
+
+  const { error } = await newsletterClient
+    .from("newsletter_subscribers")
+    .insert({ email });
+
+  submitButton.disabled = false;
+
+  if (error) {
+    if (error.code === "23505") {
+      message.textContent = "Email-kan hore ayuu uga diiwaangashan yahay.";
+    } else {
+      console.error("Newsletter signup error:", error);
+      message.textContent = "Diiwaangelintu way fashilantay. Fadlan mar kale isku day.";
+    }
+    return;
+  }
+
+  message.textContent = "Waad ku mahadsan tahay! Email-kaaga waa la diiwaangeliyey. Wax email ah hadda lama soo dirin.";
+  emailInput.value = "";
 });
 
 $("#languageToggle").addEventListener("click", () => {
