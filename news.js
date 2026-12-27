@@ -9,7 +9,7 @@
   const locale = english ? "en-US" : "so-SO";
   const copy = {
     empty: english ? "No real stories have been published yet." : "Weli ma jiraan warar dhab ah oo la daabacay.",
-    demo: english ? "PREVIEW ONLY · DEMO ARTICLES · NOT LIVE" : "TUSAALE HORDHAC AH · MA AHA WARAR TOOS AH",
+    demo: english ? "PREVIEW EDITION · SOURCED REPORTING · NOT LIVE" : "NUQUL HORDHAC AH · WARAR ILO LEH · WELI MA AHA BOGGA TOOSKA AH",
     read: english ? "Read story" : "Akhri warbixinta",
     latest: english ? "Latest news" : "Wararkii ugu dambeeyay",
     top: english ? "Top stories" : "Wararka ugu muhiimsan",
@@ -45,7 +45,7 @@
 
     const categoryFilter = new URLSearchParams(location.search).get("category");
     const articles = (data || []).filter(article =>
-      article.slug && article.title && article.image_url &&
+      article.slug && article.title &&
       (!categoryFilter || article.category === categoryFilter || article.category_en === categoryFilter)
     );
 
@@ -86,7 +86,7 @@
     const makeTag = (article) => {
       const tag = make("span", "category-tag", value(article, "category"));
       if (article.is_demo) {
-        const demo = make("span", "demo-story-label", english ? "DEMO" : "TUSAALE");
+        const demo = make("span", "demo-story-label", english ? "PREVIEW" : "HORDHAC");
         tag.append(demo);
       }
       return tag;
@@ -109,19 +109,19 @@
     };
 
     const renderLead = (article) => {
-      const imageLink = makeStoryLink(article, "lead-image-link", makeImage(article, "lead-image"));
+      const imageLink = article.image_url ? makeStoryLink(article, "lead-image-link", makeImage(article, "lead-image")) : null;
       const copyNode = make("div", "lead-copy");
       copyNode.append(makeTag(article), makeMeta(article));
       copyNode.append(make("h1", "", value(article, "title")));
       const summary = value(article, "summary");
       if (summary) copyNode.append(make("p", "", summary));
       copyNode.append(makeStoryLink(article, "story-link", make("span", "", copy.read)));
-      leadRoot.replaceChildren(imageLink, copyNode);
+      leadRoot.replaceChildren(...(imageLink ? [imageLink, copyNode] : [copyNode]));
     };
 
     const renderGridCard = (article) => {
       const card = make("article", "story-card");
-      card.append(makeStoryLink(article, "story-card-image-link", makeImage(article, "")));
+      if (article.image_url) card.append(makeStoryLink(article, "story-card-image-link", makeImage(article, "")));
       const copyNode = make("div", "story-card-copy");
       copyNode.append(makeTag(article), makeMeta(article));
       copyNode.append(make("h3", "", ""));
@@ -133,7 +133,7 @@
 
     const renderLatest = (article) => {
       const item = make("article", "latest-item");
-      item.append(makeStoryLink(article, "latest-image-link", makeImage(article, "")));
+      if (article.image_url) item.append(makeStoryLink(article, "latest-image-link", makeImage(article, "")));
       const copyNode = make("div", "latest-item-copy");
       copyNode.append(makeTag(article), makeMeta(article));
       const heading = make("h3", "");
