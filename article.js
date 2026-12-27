@@ -195,7 +195,7 @@
           const link = make("a", "related-story-title", (english && item.title_en) || item.title);
           link.href = "/article/" + encodeURIComponent(item.slug);
           card.append(link);
-          section.append(card);
+          grid.append(card);
         });
         section.append(grid);
         root.append(section);
