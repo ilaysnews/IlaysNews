@@ -1,1 +1,32 @@
-{"rewrites":[{"source":"/admin","destination":"/admin.html"},{"source":"/article/:slug","destination":"/article.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/article/:slug",
+      "destination": "/article.html"
+    },
+    {
+      "source": "/breaking-news",
+      "destination": "/section.html?type=breaking"
+    },
+    {
+      "source": "/live",
+      "destination": "/section.html?type=live"
+    },
+    {
+      "source": "/investigations",
+      "destination": "/section.html?type=investigation"
+    },
+    {
+      "source": "/analysis",
+      "destination": "/section.html?type=analysis"
+    },
+    {
+      "source": "/opinion",
+      "destination": "/section.html?type=opinion"
+    }
+  ]
+}
