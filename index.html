@@ -49,29 +49,44 @@
     </nav>
   </header>
 
-  <main>
-    <section class="news-intro page-shell" aria-labelledby="leadSectionTitle">
-      <div class="section-heading">
-        <h2 id="leadSectionTitle">Wararka maanta</h2>
-        <time id="todayDate"></time>
+  <main class="frontpage">
+    <section class="breaking-strip page-shell" id="breakingSection" hidden aria-label="Breaking news">
+      <span class="breaking-label">BREAKING</span><div id="breakingTicker" class="breaking-ticker"></div><a href="/breaking-news" class="strip-more">All updates →</a>
+    </section>
+    <section class="frontpage-masthead page-shell">
+      <div class="masthead-rule"><span>INDEPENDENT JOURNALISM</span><time id="todayDate"></time><span>ILAYS NEWSROOM</span></div>
+      <div class="frontpage-nav">
+        <a href="/breaking-news">BREAKING</a><a href="/live">LIVE COVERAGE</a><a href="/investigations">INVESTIGATIONS</a><a href="/analysis">ANALYSIS</a><a href="/opinion">OPINION</a>
       </div>
+    </section>
+    <section class="page-shell lead-desk" aria-labelledby="leadSectionTitle">
+      <div class="desk-heading"><div><span class="eyebrow">THE EDITOR'S PICK</span><h1 id="leadSectionTitle">The stories shaping today</h1></div><span class="desk-index">01 / TOP STORY</span></div>
       <div id="leadStory" class="lead-story" aria-live="polite"></div>
+      <div id="storyGrid" class="frontpage-secondary-grid" aria-live="polite"></div>
     </section>
-
-    <section class="page-shell story-section" aria-label="More top stories">
-      <div class="section-heading"><h2>Wararka ugu muhiimsan</h2></div>
-      <div id="storyGrid" class="story-grid" aria-live="polite"></div>
+    <section class="live-desk page-shell" id="liveSection" hidden>
+      <div class="editorial-section-head"><div><span class="eyebrow live-eyebrow">FOLLOW DEVELOPING EVENTS</span><h2>Live coverage</h2></div><a href="/live">ALL LIVE UPDATES →</a></div>
+      <div id="liveStories" class="live-stories"></div>
     </section>
-
-    <section class="page-shell latest-section" id="latest">
-      <div class="section-heading">
-        <h2>Wararkii ugu dambeeyay</h2>
-        <a href="#latest" class="plain-link">Warar dheeraad ah</a>
+    <section class="investigation-desk page-shell" id="investigationSection" hidden>
+      <div class="editorial-section-head"><div><span class="eyebrow">ORIGINAL REPORTING</span><h2>Investigations</h2><p>Stories that go beyond the headlines.</p></div><a href="/investigations">EXPLORE INVESTIGATIONS →</a></div>
+      <div id="investigationStories" class="feature-story-grid"></div>
+    </section>
+    <section class="analysis-desk page-shell" id="analysisSection" hidden>
+      <div class="editorial-section-head"><div><span class="eyebrow">UNDERSTAND THE BIGGER PICTURE</span><h2>In-depth analysis</h2><p>Context, evidence and expert perspectives.</p></div><a href="/analysis">MORE ANALYSIS →</a></div>
+      <div id="analysisStories" class="analysis-story-grid"></div>
+    </section>
+    <section class="latest-desk page-shell" id="latest">
+      <div class="editorial-section-head"><div><span class="eyebrow">THE NEWSROOM</span><h2>Latest news</h2></div><a href="/latest">ALL NEWS →</a></div>
+      <div class="latest-layout"><div id="latestList" class="latest-list" aria-live="polite"></div>
+        <aside class="desk-sidebar"><div class="sidebar-heading">EXPLORE ILAYS</div><a href="/breaking-news">Breaking news <span>→</span></a><a href="/live">Live coverage <span>→</span></a><a href="/investigations">Investigations <span>→</span></a><a href="/analysis">In-depth analysis <span>→</span></a><a href="/opinion">Opinion <span>→</span></a><div class="sidebar-note">Journalism that informs, challenges and matters.</div></aside>
       </div>
-      <div id="latestList" class="latest-list" aria-live="polite"></div>
+    </section>
+    <section class="opinion-desk page-shell" id="opinionSection" hidden>
+      <div class="editorial-section-head"><div><span class="eyebrow">PERSPECTIVES & COMMENTARY</span><h2>Opinion</h2><p>Commentary, clearly distinguished from reporting.</p></div><a href="/opinion">ALL OPINION →</a></div>
+      <div id="opinionStories" class="opinion-story-grid"></div>
     </section>
   </main>
-
   <footer class="site-footer" id="newsletter">
     <div class="footer-inner">
       <a class="brand brand-footer" href="/" aria-label="ILAYS NEWS home">
