@@ -21,6 +21,7 @@
       .select("*")
       .eq("slug", slug)
       .eq("status", "published")
+      .eq("is_demo", false)
       .maybeSingle();
 
     if (error) throw error;
