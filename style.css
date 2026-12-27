@@ -452,3 +452,29 @@ img { display: block; max-width: 100%; }
   isolation: isolate;
 }
 .site-header .site-menu { z-index: 101; }
+
+
+/* Header wordmark typography: retain the current responsive sizing and geometry. */
+.site-header .brand-name {
+  font-family: "DM Sans", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.75px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.site-header .brand-name b {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.98em;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .site-header .brand-name { font-size: 21px; letter-spacing: -0.55px; }
+  .site-header .brand-name b { letter-spacing: -0.6px; }
+}
+@media (max-width: 380px) {
+  .site-header .brand-name { font-size: 19px; letter-spacing: -0.5px; }
+  .site-header .brand-name b { letter-spacing: -0.55px; }
+}
