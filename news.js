@@ -1,140 +1,181 @@
-(async function(){
-  const { createClient } = window.supabase;
-  const db = createClient(window.ILAYS_SUPABASE_URL, window.ILAYS_SUPABASE_PUBLISHABLE_KEY);
+(async function () {
+  const leadRoot = document.getElementById("leadStory");
+  const gridRoot = document.getElementById("storyGrid");
+  const latestRoot = document.getElementById("latestList");
+  if (!leadRoot || !gridRoot || !latestRoot) return;
 
-  const { data, error } = await db
-    .from("articles")
-    .select("title,title_en,slug,summary,summary_en,category,category_en,image_url,published_at")
-    .eq("status", "published")
-    .eq("is_demo", false)
-    .order("published_at", { ascending: false, nullsFirst: false })
-    .order("updated_at", { ascending: false })
-    .limit(20);
+  const lang = window.ILAYS_LANG?.() || document.documentElement.lang || "so";
+  const english = lang === "en";
+  const locale = english ? "en-US" : "so-SO";
+  const copy = {
+    empty: english ? "No real stories have been published yet." : "Weli ma jiraan warar dhab ah oo la daabacay.",
+    demo: english ? "PREVIEW EDITION · SOURCED REPORTING · NOT LIVE" : "NUQUL HORDHAC AH · WARAR ILO LEH · WELI MA AHA BOGGA TOOSKA AH",
+    read: english ? "Read story" : "Akhri warbixinta",
+    latest: english ? "Latest news" : "Wararkii ugu dambeeyay",
+    top: english ? "Top stories" : "Wararka ugu muhiimsan",
+    publication: "ILAYS NEWS"
+  };
 
-  if (error) {
-    console.error("ILAYS NEWS: Could not load published articles:", error.message);
-    return;
+  const dateNode = document.getElementById("todayDate");
+  const now = new Date();
+  if (dateNode) {
+    dateNode.textContent = new Intl.DateTimeFormat(locale, {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    }).format(now);
   }
 
-  const articles = data || [];
-  if (!articles.length) return;
-
-  const english = window.ILAYS_LANG && window.ILAYS_LANG() === "en";
-  const value = (article, field) =>
-    (english && article[field + "_en"]) || article[field] || "";
-
-  const setText = (element, text) => {
-    if (element && text) element.textContent = text;
-  };
-
-  const setImage = (element, article) => {
-    if (!element || !article.image_url) return;
-    element.src = article.image_url;
-    element.alt = value(article, "title");
-  };
-
-  const setLink = (element, article) => {
-    if (element && article.slug) {
-      element.href = "/article/" + encodeURIComponent(article.slug);
+  try {
+    if (!window.supabase?.createClient || !window.ILAYS_SUPABASE_URL || !window.ILAYS_SUPABASE_PUBLISHABLE_KEY) {
+      throw new Error("News service is not configured.");
     }
-  };
 
-  const setTime = (element, article) => {
-    if (!element || !article.published_at) return;
-    const date = new Date(article.published_at);
-    element.textContent = date.toLocaleDateString(english ? "en-US" : "so-SO", {
-      month: "short", day: "numeric"
-    });
-  };
+    const db = window.supabase.createClient(
+      window.ILAYS_SUPABASE_URL,
+      window.ILAYS_SUPABASE_PUBLISHABLE_KEY
+    );
+    const { data, error } = await db
+      .from("articles")
+      .select("*")
+      .eq("status", "published")
+      .eq("is_demo", false)
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("created_at", { ascending: false })
+      .limit(40);
 
-  function fillStory(root, article, selectors) {
-    if (!root || !article) return;
-    setText(root.querySelector(selectors.title), value(article, "title"));
-    setText(root.querySelector(selectors.summary), value(article, "summary"));
-    setText(root.querySelector(selectors.category), value(article, "category"));
-    setImage(root.querySelector(selectors.image), article);
-    setLink(root.querySelector(selectors.link), article);
-    setTime(root.querySelector("time, .light-meta"), article);
+    if (error) throw error;
+
+    const categoryFilter = new URLSearchParams(location.search).get("category");
+    const articles = (data || []).filter(article =>
+      article.slug && article.title &&
+      (!categoryFilter || article.category === categoryFilter || article.category_en === categoryFilter)
+    );
+
+    const value = (article, field) =>
+      (english && article[field + "_en"]) || article[field] || "";
+
+    const formatDate = (article) => {
+      const dateValue = article.published_at || article.created_at;
+      if (!dateValue) return "";
+      const date = new Date(dateValue);
+      if (Number.isNaN(date.getTime())) return "";
+      return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
+    };
+
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    const demoBanner = make("div", "demo-preview-banner", copy.demo);
+    demoBanner.setAttribute("role", "note");
+    const intro = document.querySelector(".news-intro");
+    if (articles.length && articles.every(article => article.is_demo) && intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
+
+    const makeMeta = (article) => {
+      const meta = make("div", "story-meta");
+      const author = article.author_name || article.author || article.byline || copy.publication;
+      const authorNode = make("span", "story-author", author);
+      const dateNode = make("time", "", formatDate(article));
+      if (article.published_at) dateNode.dateTime = article.published_at;
+      meta.append(authorNode);
+      if (dateNode.textContent) meta.append(dateNode);
+      return meta;
+    };
+
+    const makeTag = (article) => {
+      const tag = make("span", "category-tag", value(article, "category"));
+      if (article.is_demo) {
+        const demo = make("span", "demo-story-label", english ? "PREVIEW" : "HORDHAC");
+        tag.append(demo);
+      }
+      return tag;
+    };
+
+    const makeImage = (article, className) => {
+      const image = make("img", className);
+      image.src = article.image_url;
+      image.alt = value(article, "title");
+      image.loading = "lazy";
+      image.decoding = "async";
+      return image;
+    };
+
+    const makeStoryLink = (article, className, child) => {
+      const link = make("a", className);
+      link.href = "/article/" + encodeURIComponent(article.slug);
+      if (child) link.append(child);
+      return link;
+    };
+
+    const renderLead = (article) => {
+      const imageLink = article.image_url ? makeStoryLink(article, "lead-image-link", makeImage(article, "lead-image")) : null;
+      const copyNode = make("div", "lead-copy");
+      copyNode.append(makeTag(article), makeMeta(article));
+      copyNode.append(make("h1", "", value(article, "title")));
+      const summary = value(article, "summary");
+      if (summary) copyNode.append(make("p", "", summary));
+      copyNode.append(makeStoryLink(article, "story-link", make("span", "", copy.read)));
+      leadRoot.replaceChildren(...(imageLink ? [imageLink, copyNode] : [copyNode]));
+    };
+
+    const renderGridCard = (article) => {
+      const card = make("article", "story-card");
+      if (article.image_url) card.append(makeStoryLink(article, "story-card-image-link", makeImage(article, "")));
+      const copyNode = make("div", "story-card-copy");
+      copyNode.append(makeTag(article), makeMeta(article));
+      copyNode.append(make("h3", "", ""));
+      const heading = copyNode.querySelector("h3");
+      heading.append(makeStoryLink(article, "", make("span", "", value(article, "title"))));
+      card.append(copyNode);
+      return card;
+    };
+
+    const renderLatest = (article) => {
+      const item = make("article", "latest-item");
+      if (article.image_url) item.append(makeStoryLink(article, "latest-image-link", makeImage(article, "")));
+      const copyNode = make("div", "latest-item-copy");
+      copyNode.append(makeTag(article), makeMeta(article));
+      const heading = make("h3", "");
+      heading.append(makeStoryLink(article, "", make("span", "", value(article, "title"))));
+      copyNode.append(heading);
+      const summary = value(article, "summary");
+      if (summary) copyNode.append(make("p", "", summary));
+      item.append(copyNode);
+      return item;
+    };
+
+    if (!articles.length) {
+      const empty = make("p", "empty-state", copy.empty);
+      leadRoot.replaceChildren(empty);
+      gridRoot.replaceChildren();
+      latestRoot.replaceChildren();
+      return;
+    }
+
+    renderLead(articles[0]);
+    gridRoot.replaceChildren(...articles.slice(1, 5).map(renderGridCard));
+    latestRoot.replaceChildren(...articles.slice(5, 15).map(renderLatest));
+
+    if (categoryFilter) {
+      const title = document.querySelector(".news-intro .section-heading h2");
+      if (title) title.textContent = categoryFilter;
+    }
+  } catch (error) {
+    console.error("ILAYS NEWS: Could not load published articles:", error);
+    leadRoot.replaceChildren(makeFallback(error, english));
+    gridRoot.replaceChildren();
+    latestRoot.replaceChildren();
   }
 
-  // The lead story is always the newest published article.
-  const lead = document.querySelector(".lead-story");
-  fillStory(lead, articles[0], {
-    title: ".lead-copy h1",
-    summary: ".lead-copy p",
-    category: ".lead-copy .category",
-    image: ".lead-image img",
-    link: ".read-link"
-  });
-  setLink(lead && lead.querySelector(".lead-image"), articles[0]);
-
-  // Three supporting stories.
-  document.querySelectorAll(".side-story").forEach((card, index) => {
-    const article = articles[index + 1];
-    if (!article) { card.hidden = true; return; }
-    card.hidden = false;
-    fillStory(card, article, {
-      title: "h2",
-      summary: ".summary",
-      category: ".category",
-      image: "img",
-      link: ".small-arrow"
-    });
-  });
-
-  // Latest-news cards show the next three published articles.
-  document.querySelectorAll(".news-card").forEach((card, index) => {
-    const article = articles[index + 4];
-    if (!article) { card.hidden = true; return; }
-    card.hidden = false;
-    fillStory(card, article, {
-      title: "h3",
-      summary: ".card-body p",
-      category: ".category",
-      image: ":scope > img",
-      link: ".read-more"
-    });
-  });
-
-  // Keep lower homepage sections connected to real published stories too.
-  const regionArticle = articles[7];
-  const region = document.querySelector(".region-feature");
-  if (regionArticle && region) {
-    fillStory(region, regionArticle, {
-      title: "h3", summary: ".light-meta", category: ".category",
-      image: "img", link: null
-    });
-    setLink(region, regionArticle);
-  }
-
-  const africaArticle = articles[8];
-  const wide = document.querySelector(".wide-card");
-  if (africaArticle && wide) {
-    fillStory(wide, africaArticle, {
-      title: "h3", summary: "p", category: ".category",
-      image: "img", link: ".read-more"
-    });
-  }
-
-  document.querySelectorAll(".brief-list article").forEach((card, index) => {
-    const article = articles[index + 9];
-    if (!article) { card.hidden = true; return; }
-    card.hidden = false;
-    fillStory(card, article, {
-      title: "h3", summary: null, category: ".category",
-      image: "img", link: null
-    });
-    setLink(card, article);
-  });
-
-  const opinionArticle = articles[12];
-  const opinion = document.querySelector(".opinion-grid > article");
-  if (opinionArticle && opinion) {
-    fillStory(opinion, opinionArticle, {
-      title: "h3", summary: "p", category: ".category",
-      image: null, link: null
-    });
-    setImage(document.querySelector(".opinion-image img"), opinionArticle);
-    setLink(opinion, opinionArticle);
+  function makeFallback(error, english) {
+    const message = english
+      ? "News could not be loaded right now. Please refresh and try again."
+      : "Wararka hadda lama soo rari karo. Fadlan dib u cusboonaysii bogga.";
+    const node = document.createElement("p");
+    node.className = "empty-state";
+    node.textContent = message;
+    return node;
   }
 })();
