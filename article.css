@@ -27,3 +27,43 @@
 .article-source a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 .article-source time { width:100%; color:var(--muted); font-size:11px; }
 .dark-mode .article-source { border-color:var(--line); }
+
+
+/* Premium editorial article reading experience. */
+.article-page { max-width: 900px; padding-top: clamp(30px, 5vw, 58px); }
+.article-page h1 {
+  max-width: 23ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.9px;
+}
+.article-summary { max-width: 70ch; font-size: clamp(16px, 2vw, 19px); line-height: 1.65; }
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.article-figure { margin: 28px 0 34px; }
+.article-figure .article-hero { max-height: 620px; object-fit: cover; }
+.article-copy {
+  max-width: 72ch;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.9;
+  letter-spacing: .005em;
+}
+.article-copy p { margin-bottom: 1.45em; }
+.article-source { max-width: 72ch; margin-left: auto; margin-right: auto; }
+.article-back { padding: 10px 0; }
+@media (max-width: 640px) {
+  .article-page { padding-top: 25px; }
+  .article-page h1 { font-size: clamp(29px, 8vw, 36px); line-height: 1.14; }
+  .article-summary { font-size: 16px; line-height: 1.58; }
+  .article-figure { margin: 22px 0 27px; }
+  .article-copy { font-size: 17px; line-height: 1.82; }
+}
