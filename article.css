@@ -67,3 +67,32 @@
   .article-figure { margin: 22px 0 27px; }
   .article-copy { font-size: 17px; line-height: 1.82; }
 }
+
+
+/* Related reading and previous/next story navigation. */
+.article-story-navigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:900px; margin:38px auto 26px; }
+.article-nav-link { display:flex; flex-direction:column; gap:8px; min-width:0; padding:16px; border:1px solid var(--line); background:var(--surface); text-decoration:none; }
+.article-nav-older { text-align:right; }
+.article-nav-label { color:var(--accent); font:700 10px/1.3 var(--sans); letter-spacing:.08em; text-transform:uppercase; }
+.article-nav-link strong { color:var(--ink); font:600 15px/1.35 var(--serif); }
+.article-nav-link:hover { border-color:var(--accent); }
+.related-stories { max-width:900px; margin:42px auto 20px; padding-top:24px; border-top:1px solid var(--line); }
+.related-stories h2 { margin:0 0 18px; font:700 25px/1.2 var(--serif); }
+.related-stories-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.related-story-card { min-width:0; }
+.related-story-image { display:block; overflow:hidden; margin-bottom:10px; background:var(--soft); }
+.related-story-image img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+.related-story-title { color:var(--ink); font:700 17px/1.25 var(--serif); text-decoration:none; }
+.related-story-title:hover { color:var(--accent); }
+@media(max-width:640px) {
+  .article-story-navigation { gap:10px; margin:28px auto 20px; }
+  .article-nav-link { padding:12px; }
+  .article-nav-link strong { font-size:13px; }
+  .related-stories { margin-top:32px; }
+  .related-stories h2 { font-size:22px; }
+  .related-stories-grid { grid-template-columns:1fr; gap:15px; }
+  .related-story-card { display:grid; grid-template-columns:104px minmax(0,1fr); gap:0 12px; align-items:start; }
+  .related-story-image { grid-row:span 2; margin:0; }
+  .related-story-image img { aspect-ratio:4/3; }
+  .related-story-title { font-size:15px; }
+}
