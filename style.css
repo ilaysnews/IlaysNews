@@ -374,3 +374,70 @@ img { display: block; max-width: 100%; }
   .footer-subscribe .email-row button { flex-basis: 42px; width: 42px; }
   .footer-links { gap: 18px; font-size: 14px; }
 }
+
+
+/* Refined medium masthead: Geeska-inspired proportions, ILAYS identity preserved. */
+.site-header { background: #231d18; }
+.site-header .header-inner {
+  width: min(1400px, calc(100% - 8%));
+  min-height: 88px;
+  gap: 18px;
+}
+.site-header .brand { gap: 10px; }
+.site-header .brand-mark { width: 48px; height: 48px; }
+.site-header .brand-name { font-size: 25px; letter-spacing: -.65px; }
+.site-header .header-actions { gap: clamp(16px, 2.5vw, 34px); }
+.site-header .icon-button { width: 42px; height: 46px; }
+.site-header .icon-button > svg { width: 36px; height: 36px; }
+.site-header .theme-svg { width: 38px; height: 38px; stroke-width: 1.45; overflow: visible; }
+.site-header .theme-svg .moon-shape { fill: none; stroke: currentColor; stroke-width: 1.55; }
+.site-header .theme-svg .moon-depth { fill: none; stroke: currentColor; stroke-width: 1.05; opacity: .68; }
+.site-header .theme-svg .sun-shape { fill: none; stroke: currentColor; stroke-width: 1.45; }
+.site-header .theme-svg .sun-rays { fill: none; stroke: currentColor; stroke-width: 1.35; }
+.site-header .menu-glyph { width: 36px; height: 30px; }
+.site-header .menu-glyph::before,
+.site-header .menu-glyph::after,
+.site-header .menu-glyph i { width: 36px; height: 1.8px; }
+.site-header .menu-glyph::before { top: 3px; }
+.site-header .menu-glyph i { top: 14px; }
+.site-header .menu-glyph::after { top: 25px; }
+.site-header .menu-toggle[aria-expanded="true"] .menu-glyph::before,
+.site-header .menu-toggle[aria-expanded="true"] .menu-glyph::after { top: 14px; }
+.site-header .theme-toggle.is-light .moon-depth { display: none; }
+
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    width: calc(100% - 32px);
+    min-height: 72px;
+    gap: 10px;
+  }
+  .site-header .brand { gap: 8px; }
+  .site-header .brand-mark { width: 40px; height: 40px; }
+  .site-header .brand-name { font-size: 21px; letter-spacing: -.5px; }
+  .site-header .header-actions { gap: 12px; }
+  .site-header .icon-button { width: 32px; height: 40px; }
+  .site-header .icon-button > svg { width: 29px; height: 29px; }
+  .site-header .theme-svg { width: 32px; height: 32px; }
+  .site-header .menu-glyph { width: 29px; height: 25px; }
+  .site-header .menu-glyph::before,
+  .site-header .menu-glyph::after,
+  .site-header .menu-glyph i { width: 29px; height: 1.7px; }
+  .site-header .menu-glyph::before { top: 3px; }
+  .site-header .menu-glyph i { top: 12px; }
+  .site-header .menu-glyph::after { top: 21px; }
+  .site-header .menu-toggle[aria-expanded="true"] .menu-glyph::before,
+  .site-header .menu-toggle[aria-expanded="true"] .menu-glyph::after { top: 12px; }
+}
+@media (max-width: 380px) {
+  .site-header .header-inner { width: calc(100% - 28px); min-height: 68px; gap: 8px; }
+  .site-header .brand-mark { width: 36px; height: 36px; }
+  .site-header .brand-name { font-size: 19px; }
+  .site-header .header-actions { gap: 9px; }
+  .site-header .icon-button { width: 29px; }
+  .site-header .icon-button > svg { width: 27px; height: 27px; }
+  .site-header .theme-svg { width: 30px; height: 30px; }
+  .site-header .menu-glyph,
+  .site-header .menu-glyph::before,
+  .site-header .menu-glyph::after,
+  .site-header .menu-glyph i { width: 27px; }
+}
