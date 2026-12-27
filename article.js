@@ -145,6 +145,65 @@
       root.append(source);
     }
 
+    // Related reading and chronological article navigation use published stories only.
+    try {
+      let relatedQuery = db.from("articles").select("*").eq("status", "published");
+      if (data.category) relatedQuery = relatedQuery.eq("category", data.category);
+      const { data: relatedData, error: relatedError } = await relatedQuery
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false })
+        .limit(24);
+      if (relatedError) throw relatedError;
+
+      const categoryStories = (relatedData || []).filter(item => item.slug && item.title);
+      const currentIndex = categoryStories.findIndex(item => item.slug === data.slug);
+      const navigation = make("nav", "article-story-navigation");
+      navigation.setAttribute("aria-label", english ? "Article navigation" : "Hagidda warbixinnada");
+      const older = currentIndex >= 0 ? categoryStories[currentIndex + 1] : null;
+      const newer = currentIndex > 0 ? categoryStories[currentIndex - 1] : null;
+
+      const makeNavLink = (story, label, direction) => {
+        if (!story) return;
+        const link = make("a", "article-nav-link article-nav-" + direction);
+        link.href = "/article/" + encodeURIComponent(story.slug);
+        link.append(make("span", "article-nav-label", label));
+        link.append(make("strong", "", (english && story.title_en) || story.title));
+        navigation.append(link);
+      };
+      makeNavLink(newer, english ? "Newer story" : "Warbixin ka cusub", "newer");
+      makeNavLink(older, english ? "Older story" : "Warbixin ka horreysa", "older");
+      if (navigation.children.length) root.append(navigation);
+
+      const related = categoryStories.filter(item => item.slug !== data.slug).slice(0, 3);
+      if (related.length) {
+        const section = make("section", "related-stories");
+        section.append(make("h2", "", english ? "More from " + (data.category || "ILAYS NEWS") : "Warar kale · " + (data.category || "ILAYS NEWS")));
+        const grid = make("div", "related-stories-grid");
+        related.forEach(item => {
+          const card = make("article", "related-story-card");
+          if (item.image_url) {
+            const imageLink = make("a", "related-story-image");
+            imageLink.href = "/article/" + encodeURIComponent(item.slug);
+            const image = make("img", "", "");
+            image.src = item.image_url;
+            image.alt = (english && item.title_en) || item.title;
+            image.loading = "lazy";
+            image.decoding = "async";
+            imageLink.append(image);
+            card.append(imageLink);
+          }
+          const link = make("a", "related-story-title", (english && item.title_en) || item.title);
+          link.href = "/article/" + encodeURIComponent(item.slug);
+          card.append(link);
+          section.append(card);
+        });
+        section.append(grid);
+        root.append(section);
+      }
+    } catch (recommendationError) {
+      console.warn("ILAYS NEWS: Related stories are temporarily unavailable.", recommendationError);
+    }
+
     const back = make("a", "article-back", english ? "← More news" : "← Wararka kale");
     back.href = "/";
     root.append(back);
