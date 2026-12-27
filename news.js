@@ -37,6 +37,7 @@
       .from("articles")
       .select("*")
       .eq("status", "published")
+      .eq("is_demo", false)
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(40);
