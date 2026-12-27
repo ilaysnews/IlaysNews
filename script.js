@@ -87,6 +87,7 @@ async function dbSearch(query) {
     .from("articles")
     .select("*")
     .eq("status", "published")
+    .eq("is_demo", false)
     .or(["title.ilike." + pattern, "summary.ilike." + pattern, "body.ilike." + pattern, "category.ilike." + pattern].join(","))
     .order("published_at", { ascending: false, nullsFirst: false })
     .limit(30);
