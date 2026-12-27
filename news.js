@@ -157,6 +157,52 @@
     gridRoot.replaceChildren(...articles.slice(1, 5).map(renderGridCard));
     latestRoot.replaceChildren(...articles.slice(5, 15).map(renderLatest));
 
+    // Editorial category shelves are built only from real published articles.
+    // A category filter keeps the focused single-category homepage view.
+    const editorialRoot = document.getElementById("editorialSections");
+    if (editorialRoot) {
+      editorialRoot.replaceChildren();
+      if (!categoryFilter) {
+        const seen = new Set();
+        const categories = articles
+          .map(article => article.category)
+          .filter(category => category && !seen.has(category) && seen.add(category))
+          .slice(0, 5);
+
+        categories.forEach(category => {
+          const stories = articles.filter(article => article.category === category).slice(0, 3);
+          if (stories.length < 2) return;
+
+          const shelf = make("section", "editorial-shelf");
+          const heading = make("div", "editorial-list-heading");
+          heading.append(make("h2", "", category));
+          const more = make("a", "plain-link", english ? "View section" : "Warar dheeraad ah");
+          more.href = "/?category=" + encodeURIComponent(category);
+          heading.append(more);
+          shelf.append(heading);
+
+          const cards = make("div", "editorial-shelf-grid");
+          stories.forEach(article => {
+            const card = make("article", "editorial-shelf-card");
+            if (article.image_url) {
+              card.append(makeStoryLink(article, "editorial-shelf-image", makeImage(article, "")));
+            }
+            const content = make("div", "editorial-shelf-copy");
+            content.append(makeMeta(article));
+            const title = make("h3", "");
+            title.append(makeStoryLink(article, "", make("span", "", value(article, "title"))));
+            content.append(title);
+            const summary = value(article, "summary");
+            if (summary) content.append(make("p", "", summary));
+            card.append(content);
+            cards.append(card);
+          });
+          shelf.append(cards);
+          editorialRoot.append(shelf);
+        });
+      }
+    }
+
     if (categoryFilter) {
       const title = document.querySelector(".news-intro .section-heading h2");
       if (title) title.textContent = categoryFilter;
