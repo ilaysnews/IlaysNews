@@ -108,7 +108,7 @@
       return link;
     };
 
-    const renderLead = (article) => {
+    const renderLead = (article, secondaryArticles = []) => {
       const imageLink = article.image_url ? makeStoryLink(article, "lead-image-link", makeImage(article, "lead-image")) : null;
       const copyNode = make("div", "lead-copy");
       copyNode.append(makeTag(article), makeMeta(article));
@@ -116,7 +116,17 @@
       const summary = value(article, "summary");
       if (summary) copyNode.append(make("p", "", summary));
       copyNode.append(makeStoryLink(article, "story-link", make("span", "", copy.read)));
-      leadRoot.replaceChildren(...(imageLink ? [imageLink, copyNode] : [copyNode]));
+      const side = make("div", "lead-secondary");
+      secondaryArticles.slice(0, 2).forEach((story, index) => {
+        const item = make("article", "lead-secondary-item");
+        item.append(make("span", "lead-secondary-number", String(index + 1).padStart(2, "0")));
+        item.append(makeTag(story), makeMeta(story));
+        const heading = make("h2", "");
+        heading.append(makeStoryLink(story, "", make("span", "", value(story, "title"))));
+        item.append(heading);
+        side.append(item);
+      });
+      leadRoot.replaceChildren(...(imageLink ? [imageLink, copyNode, side] : [copyNode, side]));
     };
 
     const renderGridCard = (article) => {
@@ -153,9 +163,9 @@
       return;
     }
 
-    renderLead(articles[0]);
-    gridRoot.replaceChildren(...articles.slice(1, 5).map(renderGridCard));
-    latestRoot.replaceChildren(...articles.slice(5, 20).map(renderLatest));
+    renderLead(articles[0], articles.slice(1, 3));
+    gridRoot.replaceChildren(...articles.slice(3, 7).map(renderGridCard));
+    latestRoot.replaceChildren(...articles.slice(7, 22).map(renderLatest));
     const ticker=document.getElementById("breakingHeadline");
     if(ticker){ticker.textContent=value(articles[0],"title");ticker.href="/article/"+encodeURIComponent(articles[0].slug);}
     const tickerDate=document.getElementById("breakingDate");if(tickerDate)tickerDate.textContent=formatDate(articles[0]);
@@ -163,7 +173,7 @@
     const liveSection=document.getElementById("liveCoverage"),liveRoot=document.getElementById("liveList");
     if(liveItems.length&&liveSection&&liveRoot){liveSection.hidden=false;liveRoot.replaceChildren(...liveItems.slice(0,6).map(a=>{const card=make("article","live-update");card.append(make("time","",formatDate(a)));const h=make("h3");h.append(makeStoryLink(a,"",make("span","",value(a,"title"))));card.append(h);return card;}));}
     const shelves=document.getElementById("categorySections");
-    if(shelves&&!categoryFilter){const groups=[{keys:["Somaliland"],so:"Somaliland",en:"Somaliland"},{keys:["Soomaaliya","Somalia"],so:"Soomaaliya",en:"Somalia"},{keys:["Dunida","World"],so:"Dunida",en:"World"}];
+    if(shelves&&!categoryFilter){const groups=[{keys:["Somaliland"],so:"Somaliland",en:"Somaliland"},{keys:["Soomaaliya","Somalia"],so:"Soomaaliya",en:"Somalia"},{keys:["Afrika","Africa"],so:"Afrika",en:"Africa"},{keys:["Dunida","World"],so:"Dunida",en:"World"},{keys:["Ganacsiga","Business"],so:"Ganacsiga",en:"Business"},{keys:["Tiknoolajiyada","Technology"],so:"Tiknoolajiyada",en:"Technology"},{keys:["Ciyaaraha","Sports"],so:"Ciyaaraha",en:"Sports"}];
     shelves.replaceChildren(...groups.map(g=>{const matches=articles.filter(a=>g.keys.some(k=>[a.category,a.category_en].some(v=>String(v||"").toLowerCase()===k.toLowerCase()))).slice(0,3);if(!matches.length)return null;
     const sec=make("section","page-shell category-shelf"),head=make("div","editorial-section-head"),wrap=make("div");wrap.append(make("span","eyebrow",english?"LATEST REPORTING":"WARARKA UGU DAMBEEYEY"),make("h2","",english?g.en:g.so));head.append(wrap);
     const more=make("a","plain-link",english?"View all →":"Dhammaan →");more.href="/?category="+encodeURIComponent(g.keys[0]);head.append(more);const grid=make("div","shelf-grid");
