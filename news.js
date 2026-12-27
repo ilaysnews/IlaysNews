@@ -43,10 +43,6 @@
 
     if (error) throw error;
 
-    const demoBanner = make("div", "demo-preview-banner", copy.demo);
-    demoBanner.setAttribute("role", "note");
-    const intro = document.querySelector(".news-intro");
-    if (intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
     const categoryFilter = new URLSearchParams(location.search).get("category");
     const articles = (data || []).filter(article =>
       article.slug && article.title && article.image_url &&
@@ -70,6 +66,11 @@
       if (text !== undefined) node.textContent = text;
       return node;
     };
+
+    const demoBanner = make("div", "demo-preview-banner", copy.demo);
+    demoBanner.setAttribute("role", "note");
+    const intro = document.querySelector(".news-intro");
+    if (intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
 
     const makeMeta = (article) => {
       const meta = make("div", "story-meta");
