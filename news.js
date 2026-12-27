@@ -9,6 +9,7 @@
   const locale = english ? "en-US" : "so-SO";
   const copy = {
     empty: english ? "No real stories have been published yet." : "Weli ma jiraan warar dhab ah oo la daabacay.",
+    demo: english ? "PREVIEW ONLY · DEMO ARTICLES · NOT LIVE" : "TUSAALE HORDHAC AH · MA AHA WARAR TOOS AH",
     read: english ? "Read story" : "Akhri warbixinta",
     latest: english ? "Latest news" : "Wararkii ugu dambeeyay",
     top: english ? "Top stories" : "Wararka ugu muhiimsan",
@@ -36,13 +37,16 @@
       .from("articles")
       .select("*")
       .eq("status", "published")
-      .eq("is_demo", false)
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(40);
 
     if (error) throw error;
 
+    const demoBanner = make("div", "demo-preview-banner", copy.demo);
+    demoBanner.setAttribute("role", "note");
+    const intro = document.querySelector(".news-intro");
+    if (intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
     const categoryFilter = new URLSearchParams(location.search).get("category");
     const articles = (data || []).filter(article =>
       article.slug && article.title && article.image_url &&
@@ -78,7 +82,14 @@
       return meta;
     };
 
-    const makeTag = (article) => make("span", "category-tag", value(article, "category"));
+    const makeTag = (article) => {
+      const tag = make("span", "category-tag", value(article, "category"));
+      if (article.is_demo) {
+        const demo = make("span", "demo-story-label", english ? "DEMO" : "TUSAALE");
+        tag.append(demo);
+      }
+      return tag;
+    };
 
     const makeImage = (article, className) => {
       const image = make("img", className);
