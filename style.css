@@ -631,3 +631,70 @@ img { display: block; max-width: 100%; }
   .latest-item { grid-template-columns: 100px minmax(0, 1fr); gap: 11px; }
   .latest-item img { width: 100px; }
 }
+
+
+/* Consistent editorial section and live-coverage presentation. */
+.editorial-page { width: min(1180px, calc(100% - 48px)); }
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: .16em;
+}
+.editorial-heading {
+  padding: 17px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.editorial-heading h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(38px, 6vw, 66px);
+  letter-spacing: -1.4px;
+}
+.editorial-heading p { font-size: 15px; line-height: 1.7; }
+.editorial-lead {
+  gap: clamp(20px, 3vw, 38px);
+  padding: 30px 0 36px;
+}
+.editorial-lead-image { overflow: hidden; }
+.editorial-lead-image img { transition: transform .35s ease; }
+.editorial-lead-image:hover img { transform: scale(1.02); }
+.editorial-lead h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(29px, 3.5vw, 43px);
+}
+.editorial-lead-copy p { font-size: 15px; line-height: 1.7; }
+.editorial-list-heading { border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.editorial-list-heading h2 { font-family: "Playfair Display", Georgia, serif; font-size: 25px; }
+.editorial-card {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.editorial-card-image { overflow: hidden; margin-bottom: 12px; }
+.editorial-card-image img { transition: transform .35s ease; }
+.editorial-card-image:hover img { transform: scale(1.025); }
+.editorial-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  line-height: 1.22;
+}
+.editorial-card p { font-size: 13px; line-height: 1.65; }
+@media (max-width: 760px) {
+  .editorial-page { width: calc(100% - 32px); }
+  .editorial-lead { padding: 22px 0 28px; }
+  .editorial-lead h2 { font-size: 30px; }
+  .editorial-list-heading { padding-top: 26px; }
+  .editorial-card h3 { font-size: 18px; }
+}
+@media (max-width: 440px) {
+  .editorial-heading h1 { font-size: 38px; }
+  .editorial-heading p { font-size: 14px; }
+  .editorial-story-grid { grid-template-columns: 1fr; gap: 22px; }
+  .editorial-card { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 5px 13px; align-items: start; }
+  .editorial-card-image { grid-row: span 3; margin: 0; }
+  .editorial-card-image img { aspect-ratio: 4 / 3; }
+  .editorial-card .editorial-meta { margin: 0 0 3px; font-size: 10px; }
+  .editorial-card h3 { margin: 0; font-size: 16px; }
+  .editorial-card p { grid-column: 2; font-size: 12px; line-height: 1.5; }
+}
