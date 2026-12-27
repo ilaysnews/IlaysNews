@@ -203,6 +203,47 @@
       }
     }
 
+    if (!categoryFilter) {
+      const renderEditorialList = (id, headingText, stories, mode) => {
+        const root = document.getElementById(id);
+        if (!root || !stories.length) return;
+        const section = make("section", "editorial-feature-section " + mode);
+        const heading = make("div", "editorial-list-heading");
+        heading.append(make("h2", "", headingText));
+        section.append(heading);
+        const list = make("div", "editorial-feature-list");
+        stories.forEach((article, index) => {
+          const card = make("article", "editorial-feature-card");
+          if (mode === "opinion") {
+            const initials = (article.author_name || article.author || "ILAYS NEWS")
+              .split(/\\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase();
+            card.append(make("span", "editorial-author-avatar", initials));
+          } else if (article.image_url) {
+            card.append(makeStoryLink(article, "editorial-feature-thumb", makeImage(article, "")));
+          }
+          const copyNode = make("div", "editorial-feature-copy");
+          if (mode === "opinion") copyNode.append(make("span", "editorial-author-name", article.author_name || article.author || "ILAYS NEWS"));
+          else copyNode.append(make("span", "editorial-feature-number", String(index + 1).padStart(2, "0")));
+          const title = make("h3", "");
+          title.append(makeStoryLink(article, "", make("span", "", value(article, "title"))));
+          copyNode.append(title);
+          if (mode !== "opinion") copyNode.append(make("time", "", formatDate(article)));
+          card.append(copyNode);
+          list.append(card);
+        });
+        section.append(list);
+        root.append(section);
+      };
+
+      const opinionStories = articles.filter(article =>
+        /opinion|aragti|faallo|editorial/i.test([article.category, article.category_en, article.title, article.title_en].filter(Boolean).join(" "))
+      ).slice(0, 3);
+      renderEditorialList("editorialSections", english ? "Opinion" : "Aragti", opinionStories, "opinion");
+
+      const readNext = articles.slice(1, 4);
+      renderEditorialList("editorialSections", english ? "Read next" : "Akhri tan xigta", readNext, "read-next");
+    }
+
     if (categoryFilter) {
       const title = document.querySelector(".news-intro .section-heading h2");
       if (title) title.textContent = categoryFilter;
