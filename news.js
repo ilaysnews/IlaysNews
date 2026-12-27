@@ -1,181 +1,31 @@
-(async function () {
-  const leadRoot = document.getElementById("leadStory");
-  const gridRoot = document.getElementById("storyGrid");
-  const latestRoot = document.getElementById("latestList");
-  if (!leadRoot || !gridRoot || !latestRoot) return;
-
-  const lang = window.ILAYS_LANG?.() || document.documentElement.lang || "so";
-  const english = lang === "en";
-  const locale = english ? "en-US" : "so-SO";
-  const copy = {
-    empty: english ? "No real stories have been published yet." : "Weli ma jiraan warar dhab ah oo la daabacay.",
-    demo: english ? "PREVIEW EDITION · SOURCED REPORTING · NOT LIVE" : "NUQUL HORDHAC AH · WARAR ILO LEH · WELI MA AHA BOGGA TOOSKA AH",
-    read: english ? "Read story" : "Akhri warbixinta",
-    latest: english ? "Latest news" : "Wararkii ugu dambeeyay",
-    top: english ? "Top stories" : "Wararka ugu muhiimsan",
-    publication: "ILAYS NEWS"
-  };
-
-  const dateNode = document.getElementById("todayDate");
-  const now = new Date();
-  if (dateNode) {
-    dateNode.textContent = new Intl.DateTimeFormat(locale, {
-      weekday: "long", year: "numeric", month: "long", day: "numeric"
-    }).format(now);
-  }
-
-  try {
-    if (!window.supabase?.createClient || !window.ILAYS_SUPABASE_URL || !window.ILAYS_SUPABASE_PUBLISHABLE_KEY) {
-      throw new Error("News service is not configured.");
-    }
-
-    const db = window.supabase.createClient(
-      window.ILAYS_SUPABASE_URL,
-      window.ILAYS_SUPABASE_PUBLISHABLE_KEY
-    );
-    const { data, error } = await db
-      .from("articles")
-      .select("*")
-      .eq("status", "published")
-      .eq("is_demo", true)
-      .order("published_at", { ascending: false, nullsFirst: false })
-      .order("created_at", { ascending: false })
-      .limit(40);
-
-    if (error) throw error;
-
-    const categoryFilter = new URLSearchParams(location.search).get("category");
-    const articles = (data || []).filter(article =>
-      article.slug && article.title &&
-      (!categoryFilter || article.category === categoryFilter || article.category_en === categoryFilter)
-    );
-
-    const value = (article, field) =>
-      (english && article[field + "_en"]) || article[field] || "";
-
-    const formatDate = (article) => {
-      const dateValue = article.published_at || article.created_at;
-      if (!dateValue) return "";
-      const date = new Date(dateValue);
-      if (Number.isNaN(date.getTime())) return "";
-      return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
-    };
-
-    const make = (tag, className, text) => {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
-    };
-
-    const demoBanner = make("div", "demo-preview-banner", copy.demo);
-    demoBanner.setAttribute("role", "note");
-    const intro = document.querySelector(".news-intro");
-    if (intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
-
-    const makeMeta = (article) => {
-      const meta = make("div", "story-meta");
-      const author = article.author_name || article.author || article.byline || copy.publication;
-      const authorNode = make("span", "story-author", author);
-      const dateNode = make("time", "", formatDate(article));
-      if (article.published_at) dateNode.dateTime = article.published_at;
-      meta.append(authorNode);
-      if (dateNode.textContent) meta.append(dateNode);
-      return meta;
-    };
-
-    const makeTag = (article) => {
-      const tag = make("span", "category-tag", value(article, "category"));
-      if (article.is_demo) {
-        const demo = make("span", "demo-story-label", english ? "PREVIEW" : "HORDHAC");
-        tag.append(demo);
-      }
-      return tag;
-    };
-
-    const makeImage = (article, className) => {
-      const image = make("img", className);
-      image.src = article.image_url;
-      image.alt = value(article, "title");
-      image.loading = "lazy";
-      image.decoding = "async";
-      return image;
-    };
-
-    const makeStoryLink = (article, className, child) => {
-      const link = make("a", className);
-      link.href = "/article/" + encodeURIComponent(article.slug);
-      if (child) link.append(child);
-      return link;
-    };
-
-    const renderLead = (article) => {
-      const imageLink = article.image_url ? makeStoryLink(article, "lead-image-link", makeImage(article, "lead-image")) : null;
-      const copyNode = make("div", "lead-copy");
-      copyNode.append(makeTag(article), makeMeta(article));
-      copyNode.append(make("h1", "", value(article, "title")));
-      const summary = value(article, "summary");
-      if (summary) copyNode.append(make("p", "", summary));
-      copyNode.append(makeStoryLink(article, "story-link", make("span", "", copy.read)));
-      leadRoot.replaceChildren(...(imageLink ? [imageLink, copyNode] : [copyNode]));
-    };
-
-    const renderGridCard = (article) => {
-      const card = make("article", "story-card");
-      if (article.image_url) card.append(makeStoryLink(article, "story-card-image-link", makeImage(article, "")));
-      const copyNode = make("div", "story-card-copy");
-      copyNode.append(makeTag(article), makeMeta(article));
-      copyNode.append(make("h3", "", ""));
-      const heading = copyNode.querySelector("h3");
-      heading.append(makeStoryLink(article, "", make("span", "", value(article, "title"))));
-      card.append(copyNode);
-      return card;
-    };
-
-    const renderLatest = (article) => {
-      const item = make("article", "latest-item");
-      if (article.image_url) item.append(makeStoryLink(article, "latest-image-link", makeImage(article, "")));
-      const copyNode = make("div", "latest-item-copy");
-      copyNode.append(makeTag(article), makeMeta(article));
-      const heading = make("h3", "");
-      heading.append(makeStoryLink(article, "", make("span", "", value(article, "title"))));
-      copyNode.append(heading);
-      const summary = value(article, "summary");
-      if (summary) copyNode.append(make("p", "", summary));
-      item.append(copyNode);
-      return item;
-    };
-
-    if (!articles.length) {
-      const empty = make("p", "empty-state", copy.empty);
-      leadRoot.replaceChildren(empty);
-      gridRoot.replaceChildren();
-      latestRoot.replaceChildren();
-      return;
-    }
-
-    renderLead(articles[0]);
-    gridRoot.replaceChildren(...articles.slice(1, 5).map(renderGridCard));
-    latestRoot.replaceChildren(...articles.slice(5, 15).map(renderLatest));
-
-    if (categoryFilter) {
-      const title = document.querySelector(".news-intro .section-heading h2");
-      if (title) title.textContent = categoryFilter;
-    }
-  } catch (error) {
-    console.error("ILAYS NEWS: Could not load published articles:", error);
-    leadRoot.replaceChildren(makeFallback(error, english));
-    gridRoot.replaceChildren();
-    latestRoot.replaceChildren();
-  }
-
-  function makeFallback(error, english) {
-    const message = english
-      ? "News could not be loaded right now. Please refresh and try again."
-      : "Wararka hadda lama soo rari karo. Fadlan dib u cusboonaysii bogga.";
-    const node = document.createElement("p");
-    node.className = "empty-state";
-    node.textContent = message;
-    return node;
-  }
+(async function(){
+const $=id=>document.getElementById(id);
+const lang=window.ILAYS_LANG?.()||"so", en=lang==="en", locale=en?"en-US":"so-SO";
+const labels={top:en?"THE EDITOR'S PICK":"XULASHADA TIFAFTIRAHA",breaking:en?"BREAKING":"WAR DEGDEG AH",live:en?"LIVE":"TOOS",investigation:en?"INVESTIGATION":"BAADHITAAN",analysis:en?"ANALYSIS":"FALANQAYN",opinion:en?"OPINION":"ARAGTI",read:en?"Read story →":"Akhri warbixinta →"};
+const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+const val=(a,k)=>(en&&a[k+"_en"])||a[k]||"";
+const href=a=>"/article/"+encodeURIComponent(a.slug);
+const date=a=>{const d=new Date(a.published_at||a.created_at);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat(locale,{dateStyle:"medium"}).format(d)};
+const meta=a=>make("div","front-meta",(a.author_name||a.author||"ILAYS NEWS")+" · "+date(a));
+function card(a,kind="standard"){const n=make("article","front-card "+kind);if(a.image_url){const l=make("a","front-card-image");l.href=href(a);const im=make("img","");im.src=a.image_url;im.alt=val(a,"title");im.loading="lazy";l.append(im);n.append(l)}const c=make("div","front-card-copy");const tag=make("span","front-tag",labels[a.editorial_type]||val(a,"category"));c.append(tag,meta(a));const h=make("h3","");const l=make("a","",val(a,"title"));l.href=href(a);h.append(l);c.append(h);if(val(a,"summary"))c.append(make("p","",val(a,"summary")));n.append(c);return n}
+function sectionStories(id,items,kind){const root=$(id);if(!root||!items.length)return;items.slice(0,3).forEach(a=>root.append(card(a,kind)));const section=root.closest("section");if(section)section.hidden=false}
+const dateNode=$("todayDate");if(dateNode)dateNode.textContent=new Intl.DateTimeFormat(locale,{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
+try{
+if(!window.supabase?.createClient||!window.ILAYS_SUPABASE_URL||!window.ILAYS_SUPABASE_PUBLISHABLE_KEY)throw new Error("News service is not configured");
+const db=window.supabase.createClient(window.ILAYS_SUPABASE_URL,window.ILAYS_SUPABASE_PUBLISHABLE_KEY);
+const {data,error}=await db.from("articles").select("*").eq("status","published").eq("is_demo",true).order("published_at",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false}).limit(80);
+if(error)throw error;
+const all=(data||[]).filter(a=>a.slug&&a.title);
+const breaking=all.filter(a=>a.editorial_type==="breaking"),live=all.filter(a=>a.editorial_type==="live"),investigations=all.filter(a=>a.editorial_type==="investigation"),analysis=all.filter(a=>a.editorial_type==="analysis"),opinions=all.filter(a=>a.editorial_type==="opinion");
+const general=all.filter(a=>!a.editorial_type||a.editorial_type==="news");
+if(breaking.length){$("breakingSection").hidden=false;const a=make("a","",val(breaking[0],"title"));a.href=href(breaking[0]);$("breakingTicker").append(a)}
+if(live.length){$("liveSection").hidden=false;live.slice(0,2).forEach(a=>$("liveStories").append(card(a,"live-card")))}
+const lead=general[0]||all[0];
+if(lead){const root=$("leadStory");if(lead.image_url){const l=make("a","lead-image-link");l.href=href(lead);const im=make("img","lead-image");im.src=lead.image_url;im.alt=val(lead,"title");im.loading="eager";l.append(im);root.append(l)}
+const c=make("div","lead-copy");c.append(make("span","front-tag",val(lead,"category")||"ILAYS NEWS"),meta(lead));const h=make("h2","");const a=make("a","",val(lead,"title"));a.href=href(lead);h.append(a);c.append(h);if(val(lead,"summary"))c.append(make("p","",val(lead,"summary")));const more=make("a","lead-read",labels.read);more.href=href(lead);c.append(more);root.append(c);
+general.filter(a=>a!==lead).slice(0,3).forEach(a=>$("storyGrid").append(card(a,"secondary-card")))}
+sectionStories("investigationStories",investigations,"investigation-card");sectionStories("analysisStories",analysis,"analysis-card");sectionStories("opinionStories",opinions,"opinion-card");
+const latest=general.filter(a=>a!==lead).slice(3,13);latest.forEach(a=>$("latestList").append(card(a,"latest-row")));
+if(!all.length)$("leadStory").append(make("p","empty-state",en?"No published stories yet.":"Weli ma jiraan warar la daabacay."));
+}catch(e){console.error("ILAYS frontpage load failed",e);$("leadStory").append(make("p","empty-state",en?"News could not be loaded.":"Wararka hadda lama soo dejin karo."))}
 })();
