@@ -96,7 +96,6 @@
     };
 
     const renderLead = (article) => {
-      const root = make("article", "lead-layout");
       const imageLink = makeStoryLink(article, "lead-image-link", makeImage(article, "lead-image"));
       const copyNode = make("div", "lead-copy");
       copyNode.append(makeTag(article), makeMeta(article));
@@ -104,8 +103,7 @@
       const summary = value(article, "summary");
       if (summary) copyNode.append(make("p", "", summary));
       copyNode.append(makeStoryLink(article, "story-link", make("span", "", copy.read)));
-      root.append(imageLink, copyNode);
-      leadRoot.replaceChildren(root);
+      leadRoot.replaceChildren(imageLink, copyNode);
     };
 
     const renderGridCard = (article) => {
