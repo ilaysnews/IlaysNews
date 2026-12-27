@@ -18,7 +18,7 @@ const val=(a,f)=>(en&&a[f+"_en"])||a[f]||"";
 const link=a=>"/article/"+encodeURIComponent(a.slug);
 try{
 const db=window.supabase.createClient(window.ILAYS_SUPABASE_URL,window.ILAYS_SUPABASE_PUBLISHABLE_KEY);
-const {data,error}=await db.from("articles").select("*").eq("status","published").eq("editorial_type",type).eq("is_demo",true).order("published_at",{ascending:false,nullsFirst:false}).limit(30);
+const {data,error}=await db.from("articles").select("*").eq("status","published").eq("editorial_type",type).order("published_at",{ascending:false,nullsFirst:false}).limit(30);
 if(error)throw error;
 const articles=(data||[]).filter(a=>a.slug&&a.title);
 $("sectionCount").textContent=articles.length+" "+(en?"stories":"warbixinood");
