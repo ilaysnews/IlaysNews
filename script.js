@@ -87,7 +87,6 @@ async function dbSearch(query) {
     .from("articles")
     .select("*")
     .eq("status", "published")
-    .eq("is_demo", false)
     .or(["title.ilike." + pattern, "summary.ilike." + pattern, "category.ilike." + pattern].join(","))
     .order("published_at", { ascending: false, nullsFirst: false })
     .limit(30);
@@ -115,6 +114,12 @@ $("#searchForm")?.addEventListener("submit", async (event) => {
       const link = document.createElement("a");
       link.className = "search-result";
       link.href = "/article/" + encodeURIComponent(article.slug);
+      if (article.is_demo) {
+        const demo = document.createElement("small");
+        demo.className = "demo-story-label";
+        demo.textContent = english ? "DEMO · PREVIEW ONLY" : "TUSAALE · HORDHAC KELIYA";
+        link.append(demo);
+      }
       const title = document.createElement("strong");
       title.textContent = (english && article.title_en) || article.title || "";
       const summary = document.createElement("span");
