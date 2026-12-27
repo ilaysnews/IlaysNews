@@ -8,7 +8,7 @@
   const english = lang === "en";
   const locale = english ? "en-US" : "so-SO";
   const copy = {
-    empty: english ? "No published stories are available yet." : "Weli ma jiraan warar la daabacay.",
+    empty: english ? "No real stories have been published yet." : "Weli ma jiraan warar dhab ah oo la daabacay.",
     read: english ? "Read story" : "Akhri warbixinta",
     latest: english ? "Latest news" : "Wararkii ugu dambeeyay",
     top: english ? "Top stories" : "Wararka ugu muhiimsan",
@@ -36,6 +36,7 @@
       .from("articles")
       .select("*")
       .eq("status", "published")
+      .eq("is_demo", false)
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(40);
