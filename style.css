@@ -828,3 +828,7 @@ img { display: block; max-width: 100%; }
  .editorial-feature-section { padding-top:34px; }
  .editorial-feature-copy h3 { font-size:17px; }
 }
+
+.latest-item::before { content:none; }
+.latest-item > .latest-time { grid-column:1; grid-row:1; align-self:start; color:var(--accent); font-size:12px; font-weight:700; }
+@media(max-width:640px){.latest-item > .latest-time{display:none;}}
