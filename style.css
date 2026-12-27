@@ -169,3 +169,9 @@ img { display: block; max-width: 100%; }
 .brand-word small { display: block; margin-top: 5px; color: var(--muted); font: 500 9px/1.2 var(--sans); letter-spacing: 0; }
 .eyebrow { color: var(--accent); font-size: 11px; font-weight: 600; }
 .admin-page { background: var(--soft); color: #171717; }
+
+/* Preview-only demo content notice; production has no demo records. */
+.demo-preview-banner { display: block; margin: 0 0 18px; padding: 9px 11px; border-left: 3px solid var(--accent); background: #fff1f1; color: #8f2424; font: 600 10px/1.35 var(--sans); letter-spacing: .35px; }
+.demo-story-label { display: inline-flex; margin-left: 7px; padding: 2px 5px; border: 1px solid currentColor; color: var(--accent); font: 600 9px/1.2 var(--sans); letter-spacing: .2px; vertical-align: middle; }
+.story-meta .demo-story-label { margin-left: 0; }
+.dark-mode .demo-preview-banner { background: #351d20; color: #ffb7b7; }
