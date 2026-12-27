@@ -133,6 +133,14 @@
 
     const renderLatest = (article) => {
       const item = make("article", "latest-item");
+      const published = article.published_at || article.created_at;
+      if (published) {
+        const stamp = new Date(published);
+        const time = make("time", "latest-time", Number.isNaN(stamp.getTime())
+          ? "" : new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(stamp));
+        if (!Number.isNaN(stamp.getTime())) time.dateTime = stamp.toISOString();
+        item.append(time);
+      }
       if (article.image_url) item.append(makeStoryLink(article, "latest-image-link", makeImage(article, "")));
       const copyNode = make("div", "latest-item-copy");
       copyNode.append(makeTag(article), makeMeta(article));
