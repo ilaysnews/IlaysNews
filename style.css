@@ -9,7 +9,7 @@
   --header: #171717;
   --header-ink: #ffffff;
   --soft: #f5f5f5;
-  --sans: "IBM Plex Sans", Arial, sans-serif;
+  --sans: "IBM Plex Sans", Arial, sans-serif;\n  --serif: "IBM Plex Sans", Arial, sans-serif;\n  --navy: #171717;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -160,3 +160,4 @@ img { display: block; max-width: 100%; }
   .latest-item p { font-size: 12px; }
   .email-row { flex-direction: column; }
 }
+\n/* Shared class aliases for the CMS and article routes. */\n.brand-word { color: var(--ink); font: 700 21px/1 var(--sans); letter-spacing: -.7px; }\n.brand-word > span { color: var(--accent); margin-left: 3px; }\n.brand-word small { display: block; margin-top: 5px; color: var(--muted); font: 500 9px/1.2 var(--sans); letter-spacing: 0; }\n.eyebrow { color: var(--accent); font-size: 11px; font-weight: 600; }\n.admin-page { background: var(--soft); color: #171717; }\n
