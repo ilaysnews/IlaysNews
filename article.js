@@ -84,7 +84,28 @@
       if (captionText || creditText) {
         const caption = make("figcaption", "article-image-caption");
         if (captionText) caption.append(make("span", "image-caption-text", captionText));
-        if (creditText) caption.append(make("span", "image-credit", creditText));
+        if (creditText) {
+          const credit = make("span", "image-credit");
+          if (data.image_credit_url) {
+            try {
+              const creditUrl = new URL(data.image_credit_url);
+              if (creditUrl.protocol === "https:") {
+                const creditLink = make("a", "", creditText);
+                creditLink.href = creditUrl.href;
+                creditLink.target = "_blank";
+                creditLink.rel = "noopener noreferrer";
+                credit.append(creditLink);
+              } else {
+                credit.textContent = creditText;
+              }
+            } catch (_) {
+              credit.textContent = creditText;
+            }
+          } else {
+            credit.textContent = creditText;
+          }
+          caption.append(credit);
+        }
         figure.append(caption);
       }
       root.append(figure);
