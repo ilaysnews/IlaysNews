@@ -155,7 +155,19 @@
 
     renderLead(articles[0]);
     gridRoot.replaceChildren(...articles.slice(1, 5).map(renderGridCard));
-    latestRoot.replaceChildren(...articles.slice(5, 15).map(renderLatest));
+    latestRoot.replaceChildren(...articles.slice(5, 20).map(renderLatest));
+    const ticker=document.getElementById("breakingHeadline");
+    if(ticker){ticker.textContent=value(articles[0],"title");ticker.href="/article/"+encodeURIComponent(articles[0].slug);}
+    const tickerDate=document.getElementById("breakingDate");if(tickerDate)tickerDate.textContent=formatDate(articles[0]);
+    const liveItems=articles.filter(a=>String(a.editorial_type||"").toLowerCase().includes("live"));
+    const liveSection=document.getElementById("liveCoverage"),liveRoot=document.getElementById("liveList");
+    if(liveItems.length&&liveSection&&liveRoot){liveSection.hidden=false;liveRoot.replaceChildren(...liveItems.slice(0,6).map(a=>{const card=make("article","live-update");card.append(make("time","",formatDate(a)));const h=make("h3");h.append(makeStoryLink(a,"",make("span","",value(a,"title"))));card.append(h);return card;}));}
+    const shelves=document.getElementById("categorySections");
+    if(shelves&&!categoryFilter){const groups=[{keys:["Somaliland"],so:"Somaliland",en:"Somaliland"},{keys:["Soomaaliya","Somalia"],so:"Soomaaliya",en:"Somalia"},{keys:["Dunida","World"],so:"Dunida",en:"World"}];
+    shelves.replaceChildren(...groups.map(g=>{const matches=articles.filter(a=>g.keys.some(k=>[a.category,a.category_en].some(v=>String(v||"").toLowerCase()===k.toLowerCase()))).slice(0,3);if(!matches.length)return null;
+    const sec=make("section","page-shell category-shelf"),head=make("div","editorial-section-head"),wrap=make("div");wrap.append(make("span","eyebrow",english?"LATEST REPORTING":"WARARKA UGU DAMBEEYEY"),make("h2","",english?g.en:g.so));head.append(wrap);
+    const more=make("a","plain-link",english?"View all →":"Dhammaan →");more.href="/?category="+encodeURIComponent(g.keys[0]);head.append(more);const grid=make("div","shelf-grid");
+    matches.forEach(a=>{const card=make("article","shelf-card");if(a.image_url)card.append(makeStoryLink(a,"",makeImage(a,"")));card.append(makeMeta(a));const h=make("h3");h.append(makeStoryLink(a,"",make("span","",value(a,"title"))));card.append(h);grid.append(card);});sec.append(head,grid);return sec;}).filter(Boolean));}
 
     if (categoryFilter) {
       const title = document.querySelector(".news-intro .section-heading h2");
