@@ -21,8 +21,7 @@
       .select("*")
       .eq("slug", slug)
       .eq("status", "published")
-      .eq("is_demo", false)
-      .maybeSingle();
+            .maybeSingle();
 
     if (error) throw error;
     root.replaceChildren();
