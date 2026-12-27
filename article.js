@@ -46,10 +46,10 @@
 
     if (data.is_demo) {
       root.append(make("div", "demo-preview-banner", english
-        ? "PREVIEW ONLY · DEMO ARTICLE · NOT LIVE"
-        : "TUSAALE HORDHAC AH · MA AHA WAR TOOS AH"));
+        ? "PREVIEW EDITION · NOT LIVE"
+        : "NUQUL HORDHAC AH · WELI MA AHA BOGGA TOOSKA AH"));
       root.lastElementChild.setAttribute("role", "note");
-      root.append(make("span", "demo-story-label", english ? "DEMO" : "TUSAALE"));
+      root.append(make("span", "demo-story-label", english ? "PREVIEW" : "HORDHAC"));
     }
 
     root.append(make("span", "article-category", value("category")));
@@ -73,11 +73,21 @@
     root.append(meta);
 
     if (data.image_url) {
+      const figure = make("figure", "article-figure");
       const image = make("img", "article-hero");
       image.src = data.image_url;
-      image.alt = title;
+      image.alt = data.image_caption || title;
       image.loading = "eager";
-      root.append(image);
+      figure.append(image);
+      const captionText = data.image_caption || "";
+      const creditText = data.image_credit || "";
+      if (captionText || creditText) {
+        const caption = make("figcaption", "article-image-caption");
+        if (captionText) caption.append(make("span", "image-caption-text", captionText));
+        if (creditText) caption.append(make("span", "image-credit", creditText));
+        figure.append(caption);
+      }
+      root.append(figure);
     }
 
     const copy = make("div", "article-copy");
@@ -86,6 +96,33 @@
       copy.append(make("p", "", block));
     });
     root.append(copy);
+
+    if (data.source_url && data.source_name) {
+      const source = make("aside", "article-source");
+      source.append(make("strong", "", english ? "Source" : "Isha xogta"));
+      const sourceLink = make("a", "", data.source_name);
+      try {
+        const parsed = new URL(data.source_url);
+        if (parsed.protocol === "https:") {
+          sourceLink.href = parsed.href;
+          sourceLink.target = "_blank";
+          sourceLink.rel = "noopener noreferrer";
+          source.append(sourceLink);
+        } else {
+          source.append(make("span", "", data.source_name));
+        }
+      } catch (_) {
+        source.append(make("span", "", data.source_name));
+      }
+      if (data.source_date) {
+        const sourceDate = new Date(data.source_date + "T12:00:00");
+        if (!Number.isNaN(sourceDate.getTime())) {
+          source.append(make("time", "", (english ? "Original report: " : "Warbixintii asalka ahayd: ") +
+            new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(sourceDate)));
+        }
+      }
+      root.append(source);
+    }
 
     const back = make("a", "article-back", english ? "← More news" : "← Wararka kale");
     back.href = "/";
