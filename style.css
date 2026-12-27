@@ -478,3 +478,22 @@ img { display: block; max-width: 100%; }
   .site-header .brand-name { font-size: 19px; letter-spacing: -0.5px; }
   .site-header .brand-name b { letter-spacing: -0.55px; }
 }
+
+
+/* Match footer ILAYS NEWS wordmark to the updated header identity. */
+.site-footer .brand-footer .brand-name {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.75px;
+}
+.site-footer .brand-footer .brand-name b {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.8px;
+}
+@media (max-width: 640px) {
+  .site-footer .brand-footer .brand-name { letter-spacing: -0.55px; }
+  .site-footer .brand-footer .brand-name b { letter-spacing: -0.6px; }
+}
