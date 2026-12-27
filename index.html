@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ILAYS NEWS — Wararka Somaliland, Soomaaliya, Afrika iyo dunida.">
-  <meta name="theme-color" content="#231d18">
+  <meta name="theme-color" content="#17212b">
   <title>ILAYS NEWS — Wararka maanta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,28 +49,14 @@
     </nav>
   </header>
 
-  <main>
-    <section class="news-intro page-shell" aria-labelledby="leadSectionTitle">
-      <div class="section-heading">
-        <h2 id="leadSectionTitle">Wararka maanta</h2>
-        <time id="todayDate"></time>
-      </div>
-      <div id="leadStory" class="lead-story" aria-live="polite"></div>
-    </section>
-
-    <section class="page-shell story-section" aria-label="More top stories">
-      <div class="section-heading"><h2>Wararka ugu muhiimsan</h2></div>
-      <div id="storyGrid" class="story-grid" aria-live="polite"></div>
-    </section>
-
-    <section class="page-shell latest-section" id="latest">
-      <div class="section-heading">
-        <h2>Wararkii ugu dambeeyay</h2>
-        <a href="#latest" class="plain-link">Warar dheeraad ah</a>
-      </div>
-      <div id="latestList" class="latest-list" aria-live="polite"></div>
-    </section>
-  </main>
+<main class="editorial-home">
+<div class="breaking-strip"><span class="breaking-label">WAR DEGDEG AH</span><a id="breakingHeadline" href="#latest">Wararkii ugu dambeeyay</a><time id="breakingDate"></time></div>
+<section class="news-intro page-shell"><div class="section-heading"><h2 id="leadSectionTitle">Wararka maanta</h2><time id="todayDate"></time></div><div id="leadStory" class="lead-story" aria-live="polite"></div></section>
+<section class="page-shell story-section"><div class="editorial-section-head"><div><span class="eyebrow">XULASHADA TIFAftiraha</span><h2>Wararka ugu muhiimsan</h2></div><a href="#latest" class="plain-link">Dhammaan wararka →</a></div><div id="storyGrid" class="story-grid" aria-live="polite"></div></section>
+<section class="page-shell live-section" id="liveCoverage" hidden><div class="editorial-section-head"><div><span class="eyebrow">CUSBOONAYSIIN TOOS AH</span><h2>Warar toos ah</h2></div><span class="live-indicator">LIVE</span></div><div id="liveList" class="live-list"></div></section>
+<div id="categorySections"></div>
+<section class="page-shell latest-section" id="latest"><div class="editorial-section-head"><div><span class="eyebrow">WARBIXINNO CUSUB</span><h2>Wararkii ugu dambeeyay</h2></div><a href="#latest" class="plain-link">Warar dheeraad ah →</a></div><div class="latest-layout"><div id="latestList" class="latest-list" aria-live="polite"></div><aside class="latest-aside"><div class="aside-label">ILAYS NEWS</div><h3>War sugan. Aragti dheellitiran.</h3><p>La soco wararka Somaliland, Soomaaliya, Afrika iyo dunida.</p><a href="#newsletter">Nala soco →</a></aside></div></section>
+</main>
 
   <footer class="site-footer" id="newsletter">
     <div class="footer-inner">
