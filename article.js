@@ -24,6 +24,7 @@
       .maybeSingle();
 
     if (error) throw error;
+    root.replaceChildren();
     if (!data) {
       root.replaceChildren(
         make("div", "article-missing"),
