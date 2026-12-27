@@ -37,7 +37,6 @@
       .from("articles")
       .select("*")
       .eq("status", "published")
-      .eq("is_demo", true)
       .order("published_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(40);
@@ -71,7 +70,7 @@
     const demoBanner = make("div", "demo-preview-banner", copy.demo);
     demoBanner.setAttribute("role", "note");
     const intro = document.querySelector(".news-intro");
-    if (intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
+    if (articles.length && articles.every(article => article.is_demo) && intro && !intro.querySelector(".demo-preview-banner")) intro.insertBefore(demoBanner, document.getElementById("leadStory"));
 
     const makeMeta = (article) => {
       const meta = make("div", "story-meta");
