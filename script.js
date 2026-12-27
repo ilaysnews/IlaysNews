@@ -8,12 +8,12 @@ const themeToggle = $("#themeToggle");
 const themeIcon = $(".theme-icon");
 const savedTheme = localStorage.getItem("ilays-theme");
 if (savedTheme === "dark") document.body.classList.add("dark-mode");
-if (themeIcon) themeIcon.textContent = document.body.classList.contains("dark-mode") ? "☀" : "☾";
+themeToggle?.classList.toggle("is-light", document.body.classList.contains("dark-mode"));
 themeToggle?.addEventListener("click", () => {
   document.body.classList.toggle("dark-mode");
   const dark = document.body.classList.contains("dark-mode");
   localStorage.setItem("ilays-theme", dark ? "dark" : "light");
-  if (themeIcon) themeIcon.textContent = dark ? "☀" : "☾";
+  themeToggle.classList.toggle("is-light", dark);
   themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
 });
 
@@ -24,13 +24,13 @@ menuToggle?.addEventListener("click", () => {
   siteMenu.hidden = !opening;
   menuToggle.setAttribute("aria-expanded", String(opening));
   menuToggle.setAttribute("aria-label", opening ? "Close menu" : "Open menu");
-  $(".menu-glyph").textContent = opening ? "×" : "☰";
+  menuToggle.classList.toggle("is-open", opening);
 });
 siteMenu?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     siteMenu.hidden = true;
     menuToggle?.setAttribute("aria-expanded", "false");
-    if ($(".menu-glyph")) $(".menu-glyph").textContent = "☰";
+    menuToggle?.classList.remove("is-open");
   });
 });
 document.addEventListener("click", (event) => {
@@ -38,7 +38,7 @@ document.addEventListener("click", (event) => {
   if (!siteMenu.contains(event.target) && !menuToggle?.contains(event.target)) {
     siteMenu.hidden = true;
     menuToggle?.setAttribute("aria-expanded", "false");
-    if ($(".menu-glyph")) $(".menu-glyph").textContent = "☰";
+    menuToggle?.classList.remove("is-open");
   }
 });
 
@@ -64,7 +64,7 @@ document.addEventListener("keydown", (event) => {
     if (siteMenu && !siteMenu.hidden) {
       siteMenu.hidden = true;
       menuToggle?.setAttribute("aria-expanded", "false");
-      if ($(".menu-glyph")) $(".menu-glyph").textContent = "☰";
+      menuToggle?.classList.remove("is-open");
     }
   }
 });
