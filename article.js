@@ -81,7 +81,7 @@
 
     const copy = make("div", "article-copy");
     const body = value("body");
-    body.split(/\\n\\s*\\n/).filter(Boolean).forEach((block) => {
+    body.split(/\n\s*\n/).filter(Boolean).forEach((block) => {
       copy.append(make("p", "", block));
     });
     root.append(copy);
