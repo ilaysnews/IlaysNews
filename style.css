@@ -698,3 +698,53 @@ img { display: block; max-width: 100%; }
   .editorial-card h3 { margin: 0; font-size: 16px; }
   .editorial-card p { grid-column: 2; font-size: 12px; line-height: 1.5; }
 }
+
+
+/* Homepage editorial shelves, shared category rhythm and live coverage feed. */
+.editorial-sections { padding-bottom: 72px; }
+.editorial-shelf { padding-top: clamp(38px, 5vw, 62px); }
+.editorial-shelf .editorial-list-heading { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:0 0 14px; border-bottom:1px solid var(--line); margin-bottom:20px; }
+.editorial-shelf .editorial-list-heading h2 { margin:0; font:700 clamp(24px, 3vw, 31px)/1.15 var(--serif); }
+.editorial-shelf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.editorial-shelf-card { min-width:0; }
+.editorial-shelf-image { display:block; overflow:hidden; background:var(--soft); }
+.editorial-shelf-image img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; transition:transform .3s ease; }
+.editorial-shelf-image:hover img { transform:scale(1.025); }
+.editorial-shelf-copy { padding-top:12px; }
+.editorial-shelf-copy h3 { margin:8px 0; font:700 20px/1.24 var(--serif); }
+.editorial-shelf-copy p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+.editorial-shelf-copy .story-meta { margin:0; }
+.section-live .editorial-heading { border-bottom:2px solid var(--accent); }
+.section-live .editorial-kicker { color:var(--accent); font-weight:700; }
+.section-live .editorial-feature { padding-bottom:24px; border-bottom:1px solid var(--line); }
+.section-live .editorial-lead-copy::before { content:"LIVE COVERAGE"; display:inline-flex; width:max-content; margin-bottom:8px; padding:5px 8px; background:var(--accent); color:#fff; font:700 10px/1.2 var(--sans); letter-spacing:.1em; }
+.section-live .editorial-story-grid { display:block; max-width:900px; margin:0 auto; }
+.section-live .live-update { position:relative; display:grid; grid-template-columns:150px minmax(0,1fr); gap:5px 22px; padding:22px 0 24px 28px; border-bottom:1px solid var(--line); }
+.section-live .live-update::before { content:""; position:absolute; left:5px; top:28px; bottom:-1px; width:1px; background:var(--line); }
+.section-live .live-update::after { content:""; position:absolute; left:0; top:27px; width:11px; height:11px; border:2px solid var(--accent); border-radius:50%; background:var(--paper); }
+.section-live .live-update-marker { grid-column:1; color:var(--accent); font:700 10px/1.4 var(--sans); letter-spacing:.08em; }
+.section-live .live-update-time { grid-column:1; color:var(--muted); font-size:12px; }
+.section-live .live-update .editorial-meta { grid-column:2; grid-row:1; margin:0; }
+.section-live .live-update h3 { grid-column:2; grid-row:2; margin:0; font:700 21px/1.25 var(--serif); }
+.section-live .live-update p { grid-column:2; grid-row:3; margin:0; color:var(--muted); font-size:14px; line-height:1.65; }
+@media(max-width:760px) {
+  .editorial-shelf-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px; }
+  .editorial-shelf-copy h3 { font-size:17px; }
+}
+@media(max-width:520px) {
+  .editorial-sections { padding-bottom:48px; }
+  .editorial-shelf { padding-top:38px; }
+  .editorial-shelf-grid { grid-template-columns:1fr; gap:18px; }
+  .editorial-shelf-card { display:grid; grid-template-columns:112px minmax(0,1fr); gap:0 13px; align-items:start; }
+  .editorial-shelf-image { grid-row:span 2; }
+  .editorial-shelf-image img { aspect-ratio:4/3; }
+  .editorial-shelf-copy { padding-top:0; }
+  .editorial-shelf-copy h3 { margin:4px 0; font-size:16px; }
+  .editorial-shelf-copy p { display:none; }
+  .editorial-shelf-copy .story-meta { font-size:10px; }
+  .section-live .live-update { grid-template-columns:1fr; gap:6px; padding:18px 0 20px 23px; }
+  .section-live .live-update .editorial-meta,.section-live .live-update h3,.section-live .live-update p { grid-column:1; grid-row:auto; }
+  .section-live .live-update-marker,.section-live .live-update-time { grid-column:1; }
+  .section-live .live-update h3 { font-size:18px; }
+  .section-live .live-update p { font-size:13px; }
+}
