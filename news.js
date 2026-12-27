@@ -6,6 +6,7 @@
     .from("articles")
     .select("title,title_en,slug,summary,summary_en,category,category_en,image_url,published_at")
     .eq("status", "published")
+    .eq("is_demo", false)
     .order("published_at", { ascending: false, nullsFirst: false })
     .order("updated_at", { ascending: false })
     .limit(20);
