@@ -12,3 +12,7 @@
 .article-page [hidden] { display: none; }
 .back-home { font-size: 23px; }
 @media (max-width: 640px) { .article-page { padding-top: 28px; padding-bottom: 50px; } .article-summary { font-size: 15px; } .article-copy { font-size: 16px; line-height: 1.75; } }
+
+.demo-preview-banner { display:block; margin:0 0 20px; padding:10px 12px; border-left:3px solid var(--accent); background:#fff1f1; color:#8f2424; font:600 10px/1.4 var(--sans); letter-spacing:.35px; }
+.demo-story-label { display:inline-flex; margin:0 0 10px; padding:3px 6px; border:1px solid currentColor; color:var(--accent); font:600 9px/1.2 var(--sans); letter-spacing:.2px; }
+.dark-mode .demo-preview-banner { background:#351d20; color:#ffb7b7; }
