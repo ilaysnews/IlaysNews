@@ -118,7 +118,7 @@ $("#searchForm")?.addEventListener("submit", async (event) => {
       if (article.is_demo) {
         const demo = document.createElement("small");
         demo.className = "demo-story-label";
-        demo.textContent = english ? "DEMO · PREVIEW ONLY" : "TUSAALE · HORDHAC KELIYA";
+        demo.textContent = english ? "PREVIEW ONLY" : "HORDHAC KELIYA";
         link.append(demo);
       }
       const title = document.createElement("strong");
