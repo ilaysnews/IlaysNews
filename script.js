@@ -91,6 +91,7 @@ async function dbSearch(query) {
     .from("articles")
     .select("title,title_en,summary,summary_en,slug,published_at")
     .eq("status", "published")
+    .eq("is_demo", false)
     .or([
       "title.ilike." + pattern,
       "title_en.ilike." + pattern,
